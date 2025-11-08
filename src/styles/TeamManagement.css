@@ -1,0 +1,152 @@
+/* ============================================================
+ 👑 TEAM MANAGEMENT DASHBOARD
+============================================================ */
+
+.teammanagement-wrapper {
+  display: flex;
+  height: 100vh;
+  width: 100%;
+  background: radial-gradient(circle at top left, #0a0a1a, #111133 60%, #060612 100%);
+  color: #fff;
+  font-family: "Poppins", sans-serif;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.teammanagement-main {
+  flex-grow: 1;
+  margin-left: 220px;
+  display: flex;
+  flex-direction: column;
+}
+
+.teammanagement-content {
+  padding: 2rem 2.5rem;
+  margin-top: 80px;
+}
+
+/* 🌈 Glassy Base */
+.glassy {
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 6px 25px rgba(0, 0, 0, 0.3);
+  transition: all 0.3s ease;
+}
+
+/* Header */
+.team-header {
+  text-align: center;
+  margin-bottom: 2rem;
+  padding: 1.5rem;
+}
+.team-header h2 {
+  background: linear-gradient(90deg, #8a7aff, #6a6aff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-size: 1.8rem;
+  margin-bottom: 0.4rem;
+}
+.team-header p {
+  color: #bbb;
+}
+
+/* 🧩 Team Grid */
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+.team-card {
+  padding: 1.3rem;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+.team-card.active {
+  box-shadow: 0 0 15px rgba(106, 106, 255, 0.4);
+  border-color: rgba(106, 106, 255, 0.4);
+}
+.team-card h3 {
+  color: #bcbcff;
+  margin-bottom: 0.8rem;
+}
+
+/* 🧑‍💼 Team Detail Panel */
+.team-detail {
+  padding: 1.5rem 2rem;
+  max-width: 800px;
+  margin: 0 auto;
+}
+.team-detail h3 {
+  color: #bcbcff;
+  margin-bottom: 1rem;
+}
+
+/* Officers List */
+.officers-list ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.officers-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  padding: 8px 12px;
+  margin-bottom: 8px;
+}
+.remove-btn {
+  background: transparent;
+  border: none;
+  color: #ff4a57;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: color 0.2s ease;
+}
+.remove-btn:hover {
+  color: #ff7777;
+}
+
+/* Add Officer */
+.add-officer {
+  display: flex;
+  margin-top: 1rem;
+  gap: 10px;
+}
+.add-officer input {
+  flex: 1;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+}
+.add-btn {
+  background: linear-gradient(90deg, #6a6aff, #8a7aff);
+  border: none;
+  padding: 8px 16px;
+  border-radius: 8px;
+  color: #fff;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+.add-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 10px rgba(106, 106, 255, 0.4);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .teammanagement-content {
+    padding: 1.5rem;
+  }
+  .team-detail {
+    padding: 1.2rem;
+  }
+}

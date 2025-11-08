@@ -1,0 +1,187 @@
+/* ===================================================================== */
+/* 📅 EVENTS PAGE — SocioSphere                                          */
+/* ===================================================================== */
+
+/* 🌈 Gradient Base Layout */
+.events-page-wrapper {
+  display: flex;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #0f0f18 0%, #1a1a24 100%);
+  color: #fff;
+  font-family: "Poppins", sans-serif;
+  background-image: url("/src/assets/pattern.svg");
+  background-size: cover;
+  background-repeat: repeat;
+  overflow: hidden;
+}
+
+/* 🧭 Main Content beside Sidebar */
+.events-main {
+  flex: 1;
+  margin-left: 200px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 📜 Scrollable Area */
+.events-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 100px 2.5rem 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+/* 🧊 Glass Card Utility */
+.glass-card {
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+  padding: 1.8rem 2rem;
+  transition: all 0.3s ease;
+}
+
+.glass-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 25px rgba(0, 0, 0, 0.3);
+}
+
+/* 🏷️ Header */
+.events-header {
+  text-align: center;
+}
+
+.events-header h2 {
+  font-size: 1.8rem;
+  background: linear-gradient(90deg, #7a7aff, #b0b0ff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 0.4rem;
+}
+
+.events-header p {
+  color: #ccc;
+  font-size: 1rem;
+  max-width: 600px;
+  margin: 0 auto 1.2rem;
+}
+
+/* 🎚️ Filters */
+.event-filters {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.filter-btn {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid transparent;
+  color: #ccc;
+  border-radius: 12px;
+  padding: 8px 16px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.filter-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+}
+
+.filter-btn.active {
+  background: linear-gradient(90deg, #6a6aff, #8a8aff);
+  color: #fff;
+  border: none;
+}
+
+/* 🧩 Event Grid */
+.event-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+
+/* 🪩 Event Card */
+.event-card {
+  text-align: left;
+}
+
+.event-img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 12px;
+  margin-bottom: 1rem;
+}
+
+/* 🧾 Info Section */
+.event-info h3 {
+  color: #b0b0ff;
+  margin-bottom: 4px;
+}
+
+.event-info .society {
+  font-size: 0.85rem;
+  color: #aaa;
+}
+
+.event-info .date {
+  font-size: 0.85rem;
+  color: #ddd;
+  margin-top: 4px;
+}
+
+/* 🔖 Status Tag */
+.status-tag {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 4px 10px;
+  border-radius: 10px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.status-tag.upcoming {
+  background: rgba(0, 255, 128, 0.15);
+  color: #2aff9a;
+}
+
+.status-tag.past {
+  background: rgba(255, 100, 100, 0.15);
+  color: #ff7070;
+}
+
+/* 🔘 CTA Buttons */
+.join-event-btn,
+.view-summary-btn {
+  margin-top: 12px;
+  padding: 8px 14px;
+  border: none;
+  border-radius: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.join-event-btn {
+  background: linear-gradient(90deg, #6a6aff, #8a8aff);
+  color: white;
+}
+
+.join-event-btn:hover {
+  background: linear-gradient(90deg, #5a5aff, #7575ff);
+}
+
+.view-summary-btn {
+  background: rgba(255, 255, 255, 0.08);
+  color: #ccc;
+}
+
+.view-summary-btn:hover {
+  background: rgba(255, 255, 255, 0.15);
+  color: white;
+}

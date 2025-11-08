@@ -1,0 +1,214 @@
+/* 🌍 SOCIOSPHERE LANDING PAGE STYLES */
+/* Consistent dark-glass aesthetic with smooth transitions */
+
+.landing-page {
+  background: linear-gradient(135deg, #0e0e16 0%, #1a1a23 100%);
+  color: #fff;
+  font-family: "Poppins", sans-serif;
+  overflow-x: hidden;
+}
+
+/* 🧭 NAVBAR */
+.landing-navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.2rem 3rem;
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(12px);
+  position: fixed;
+  width: 100%;
+  top: 0;
+  z-index: 100;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.logo {
+  font-family: "Pacifico", cursive;
+  font-size: 1.8rem;
+  background: linear-gradient(90deg, #8a7aff, #6a6aff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 0 10px rgba(106, 106, 255, 0.4);
+  cursor: pointer;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.nav-links a {
+  color: #ddd;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.nav-links a:hover {
+  color: #fff;
+}
+
+.nav-btn {
+  background: transparent;
+  color: #fff;
+  border: 1px solid #6a6aff;
+  border-radius: 8px;
+  padding: 0.4rem 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+.nav-btn:hover {
+  background: #6a6aff;
+}
+.nav-btn.signup {
+  background: #6a6aff;
+  border: none;
+}
+
+/* 🏠 HERO */
+.hero {
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: linear-gradient(
+      rgba(14, 14, 20, 0.7),
+      rgba(14, 14, 20, 0.7)
+    ),
+    url("../assets/hero-bg.jpg") center/cover no-repeat;
+  background-attachment: fixed;
+  padding: 0 2rem;
+}
+
+.hero-content h1 {
+  font-size: 2.8rem;
+  background: linear-gradient(90deg, #8a7aff, #6a6aff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 1rem;
+}
+
+.hero-content p {
+  color: #ccc;
+  max-width: 600px;
+  margin: 0 auto 2rem;
+  line-height: 1.6;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+}
+
+.primary-btn {
+  background: #6a6aff;
+  border: none;
+  border-radius: 8px;
+  padding: 0.7rem 1.6rem;
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+.primary-btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 12px rgba(106, 106, 255, 0.5);
+}
+
+.secondary-btn {
+  background: transparent;
+  border: 1px solid #6a6aff;
+  border-radius: 8px;
+  padding: 0.7rem 1.6rem;
+  color: #6a6aff;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+.secondary-btn:hover {
+  background: #6a6aff;
+  color: #fff;
+}
+
+/* 🌐 FEATURES */
+.features-section {
+  padding: 6rem 2rem;
+  text-align: center;
+  background: #12121a;
+}
+.features-section h2 {
+  font-size: 2rem;
+  background: linear-gradient(90deg, #8a7aff, #6a6aff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 2rem;
+}
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 1.5rem;
+}
+.feature-card {
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+  padding: 1.5rem;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.feature-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 8px 20px rgba(106, 106, 255, 0.25);
+}
+
+/* 🧠 ABOUT */
+.about-section {
+  padding: 5rem 2rem;
+  text-align: center;
+  background: #0f0f15;
+}
+.about-section h2 {
+  font-size: 2rem;
+  background: linear-gradient(90deg, #8a7aff, #6a6aff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 1rem;
+}
+.about-section p {
+  max-width: 700px;
+  margin: 0 auto;
+  color: #ccc;
+  line-height: 1.7;
+}
+
+/* 🚀 CTA */
+.cta-section {
+  text-align: center;
+  padding: 4rem 2rem;
+  background: linear-gradient(135deg, #1b1b26, #252532);
+}
+.cta-btn {
+  background: #6a6aff;
+  color: #fff;
+  padding: 0.8rem 2rem;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+.cta-btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 15px rgba(106, 106, 255, 0.5);
+}
+
+/* ⚫ FOOTER */
+.landing-footer {
+  text-align: center;
+  padding: 1.5rem;
+  background: #0f0f15;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  color: #888;
+  font-size: 0.9rem;
+}

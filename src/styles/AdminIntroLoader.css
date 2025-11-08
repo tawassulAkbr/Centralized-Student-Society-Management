@@ -1,0 +1,83 @@
+/* ============================================================
+ 💠 SOCIOSPHERE ADMIN INTRO LOADER
+============================================================ */
+
+.intro-loader {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle at center, #0a0a1a, #0e0e20, #060611);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  overflow: hidden;
+  z-index: 9999;
+  font-family: "Poppins", sans-serif;
+}
+
+/* 🌌 Animated Gradient Background */
+.intro-bg {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, #000000, #0c0c1a, #141429, #080816);
+  background-size: 400% 400%;
+  animation: gradientMove 12s ease infinite;
+  z-index: 1;
+}
+@keyframes gradientMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* 💎 Logo Text */
+.intro-logo {
+  font-size: 3rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  background: linear-gradient(90deg, #8a7aff, #6a6aff, #9fa9ff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 0 25px rgba(106, 106, 255, 0.5);
+  z-index: 3;
+  animation: pulse 2.5s ease-in-out infinite;
+}
+@keyframes pulse {
+  0%, 100% { text-shadow: 0 0 20px rgba(106, 106, 255, 0.3); }
+  50% { text-shadow: 0 0 40px rgba(106, 106, 255, 0.8); }
+}
+
+/* 🌐 Rotating Circles */
+.intro-circle {
+  position: absolute;
+  border: 1px solid rgba(106, 106, 255, 0.2);
+  border-radius: 50%;
+  z-index: 2;
+}
+.intro-circle.outer {
+  width: 280px;
+  height: 280px;
+  box-shadow: 0 0 40px rgba(106, 106, 255, 0.2);
+}
+.intro-circle.inner {
+  width: 160px;
+  height: 160px;
+  box-shadow: 0 0 25px rgba(106, 106, 255, 0.1);
+}
+
+/* ✨ Tagline */
+.intro-tagline {
+  margin-top: 2rem;
+  font-size: 1rem;
+  color: #bcbcff;
+  letter-spacing: 1px;
+  z-index: 3;
+  opacity: 0.9;
+  animation: fadeIn 2s ease forwards 2s;
+}
+
+/* 🔮 Fade In Animation */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}

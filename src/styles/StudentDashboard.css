@@ -1,0 +1,185 @@
+/* 🌌 SOCIOSPHERE — PREMIUM DARK DASHBOARD FIX */
+
+/* 🖤 Smooth Black Gradient Background */
+.dashboard-wrapper {
+  display: flex;
+  height: 100vh;
+  width: 100%;
+  background: radial-gradient(circle at top left, #101018 0%, #0b0b11 40%, #14141c 100%);
+  color: #fff;
+  font-family: "Poppins", sans-serif;
+  overflow: hidden;
+}
+
+/* 🧭 Main Area (below topbar, beside sidebar) */
+.dashboard-main {
+  flex-grow: 1;
+  margin-left: 220px;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+/* 🧊 Dashboard Content Section */
+.dashboard-content {
+
+ 
+  background: transparent;
+  z-index: 2;
+/* 🧊 Actual Scrollable Area */
+
+  flex-grow: 1;
+  overflow-y: auto; /* enables vertical scroll */
+  overflow-x: hidden;
+  padding: 2rem 2.5rem;
+  margin-top: 80px;
+  scroll-behavior: smooth;
+  scrollbar-width: thin;
+  scrollbar-color: #6a6aff transparent; /* Firefox scrollbar color */
+}
+
+/* 🖱️ Custom Scrollbar for WebKit (Chrome, Edge, etc.) */
+.dashboard-content::-webkit-scrollbar {
+  width: 8px;
+}
+.dashboard-content::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #6a6aff, #8a7aff);
+  border-radius: 10px;
+}
+.dashboard-content::-webkit-scrollbar-track {
+  background: transparent;
+}
+}
+
+/* 🏷️ Header */
+.dashboard-header {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 18px;
+  padding: 2rem;
+  text-align: center;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
+  margin-bottom: 2rem;
+}
+.dashboard-header h2 {
+  font-size: 1.8rem;
+  background: linear-gradient(90deg, #8a7aff, #6a6aff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.dashboard-header p {
+  color: #aaa;
+  margin-top: 0.5rem;
+}
+
+/* 🧩 Two-Column Grid */
+.dashboard-columns {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 1.8rem;
+}
+
+/* 💎 Glass Cards */
+.glass-card {
+  background: rgba(255, 255, 255, 0.07);
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 6px 25px rgba(0, 0, 0, 0.45);
+  transition: all 0.3s ease;
+  color: #e8e8e8;
+}
+
+/* 🪩 Hover Glow */
+.glass-card:hover {
+  box-shadow: 0 0 25px rgba(106, 106, 255, 0.3);
+  transform: translateY(-3px);
+}
+
+/* ✨ Gradient Border Accent */
+.gradient-border {
+  position: relative;
+}
+.gradient-border::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 16px;
+  padding: 2px;
+  background: linear-gradient(90deg, #6a6aff, #8a7aff);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0.15;
+}
+
+/* 📦 Widgets */
+.widget {
+  padding: 1.5rem;
+}
+.widget h3 {
+  color: #bcbcff;
+  font-size: 1.1rem;
+  margin-bottom: 1rem;
+}
+.widget ul {
+  list-style: none;
+  padding: 0;
+  color: #ccc;
+  font-size: 0.95rem;
+  line-height: 1.7;
+}
+.widget p {
+  color: #cfcfcf;
+  font-size: 0.9rem;
+}
+
+/* 🔘 Buttons */
+.view-btn {
+  margin-top: 1rem;
+  padding: 9px 16px;
+  border: none;
+  border-radius: 8px;
+  background: linear-gradient(90deg, #6a6aff, #8a7aff);
+  color: #fff;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+.view-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 18px rgba(106, 106, 255, 0.45);
+}
+
+/* 💬 Quote Card */
+.quote-card {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  text-align: center;
+  color: #bcbcff;
+  padding: 2rem;
+  margin-top: 1.8rem;
+  box-shadow: 0 0 18px rgba(0, 0, 0, 0.4);
+}
+.quote-card h4 {
+  font-style: italic;
+  font-size: 1.2rem;
+  margin-bottom: 0.4rem;
+}
+.quote-card p {
+  color: #9f9fff;
+  font-size: 0.95rem;
+}
+
+/* 🪄 Divider Glow */
+.dashboard-content::after {
+  content: "";
+  display: block;
+  margin: 2rem auto;
+  width: 90%;
+  height: 2px;
+  background: linear-gradient(90deg, rgba(106, 106, 255, 0.3), transparent);
+  border-radius: 50px;
+}

@@ -1,0 +1,100 @@
+/* ============================================================
+ 📊 TEAM ANALYTICS DASHBOARD — PRESIDENT / HEAD
+============================================================ */
+
+.analytics-wrapper {
+  display: flex;
+  height: 100vh;
+  width: 100%;
+  background: radial-gradient(circle at top left, #0a0a1a, #111133 60%, #060612 100%);
+  color: #fff;
+  font-family: "Poppins", sans-serif;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.analytics-main {
+  flex-grow: 1;
+  margin-left: 220px;
+  display: flex;
+  flex-direction: column;
+}
+
+.analytics-content {
+  padding: 2rem 2.5rem;
+  margin-top: 80px;
+}
+
+/* Glass base */
+.glassy {
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 6px 25px rgba(0, 0, 0, 0.3);
+  transition: all 0.3s ease;
+}
+
+/* Header */
+.analytics-header {
+  text-align: center;
+  margin-bottom: 2rem;
+  padding: 1.5rem;
+}
+.analytics-header h2 {
+  background: linear-gradient(90deg, #8a7aff, #6a6aff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-size: 1.8rem;
+  margin-bottom: 0.4rem;
+}
+.analytics-header p {
+  color: #bbb;
+}
+
+/* Stats Grid */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+.stat-card {
+  padding: 1.2rem;
+  text-align: center;
+}
+.stat-card h3 {
+  color: #bcbcff;
+  font-size: 1rem;
+  margin-bottom: 0.5rem;
+}
+.stat-card p {
+  color: #fff;
+  font-weight: 600;
+}
+
+/* Charts Section */
+.charts-section {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(480px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+.chart-card {
+  padding: 1.5rem;
+  text-align: center;
+}
+.chart-card h3 {
+  color: #bcbcff;
+  margin-bottom: 1rem;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .analytics-content {
+    padding: 1.5rem;
+  }
+  .charts-section {
+    grid-template-columns: 1fr;
+  }
+}

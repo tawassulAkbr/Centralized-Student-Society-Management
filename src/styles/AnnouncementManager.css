@@ -1,0 +1,173 @@
+/* ============================================================
+ 📢 ANNOUNCEMENT MANAGER PAGE — PRESIDENT / HEAD
+============================================================ */
+
+.announcement-wrapper {
+  display: flex;
+  height: 100vh;
+  width: 100%;
+  background: radial-gradient(circle at top left, #0a0a1a, #111133 60%, #060612 100%);
+  color: #fff;
+  font-family: "Poppins", sans-serif;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.announcement-main {
+  flex-grow: 1;
+  margin-left: 220px;
+  display: flex;
+  flex-direction: column;
+}
+
+.announcement-content {
+  padding: 2rem 2.5rem;
+  margin-top: 80px;
+}
+
+/* 🌈 Glass Base */
+.glassy {
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 6px 25px rgba(0, 0, 0, 0.3);
+}
+
+/* Header */
+.announcement-header {
+  text-align: center;
+  margin-bottom: 2rem;
+  padding: 1.5rem;
+}
+.announcement-header h2 {
+  background: linear-gradient(90deg, #8a7aff, #6a6aff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-size: 1.8rem;
+  margin-bottom: 0.4rem;
+}
+.announcement-header p {
+  color: #bbb;
+}
+
+/* Form */
+.announcement-form {
+  padding: 2rem;
+  width: 100%;
+  max-width: 700px;
+  margin: 0 auto 2rem auto;
+}
+.announcement-form h3 {
+  text-align: center;
+  margin-bottom: 1.5rem;
+  color: #bcbcff;
+}
+.form-group {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 1rem;
+}
+.form-group label {
+  margin-bottom: 0.5rem;
+  color: #ccc;
+  font-weight: 500;
+}
+.form-group input,
+.form-group select,
+.form-group textarea {
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 10px;
+  padding: 10px;
+  font-size: 0.95rem;
+  outline: none;
+  transition: all 0.3s ease;
+}
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color: #6a6aff;
+  box-shadow: 0 0 8px rgba(106, 106, 255, 0.4);
+}
+
+/* Button */
+.post-btn {
+  display: block;
+  margin: 1.5rem auto 0;
+  background: linear-gradient(90deg, #6a6aff, #8a7aff);
+  border: none;
+  color: #fff;
+  padding: 12px 26px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+.post-btn:hover {
+  transform: translateY(-2px);
+  background: linear-gradient(90deg, #8a7aff, #6a6aff);
+  box-shadow: 0 0 15px rgba(106, 106, 255, 0.4);
+}
+
+/* Status Message */
+.status {
+  text-align: center;
+  color: #9fa9ff;
+  margin-top: 1rem;
+  font-weight: 500;
+}
+
+/* 📜 Announcements List */
+.announcement-list {
+  padding: 1.5rem;
+  max-width: 800px;
+  margin: 0 auto;
+}
+.announcement-list h3 {
+  text-align: center;
+  color: #bcbcff;
+  margin-bottom: 1rem;
+}
+.announcement-list ul {
+  list-style: none;
+  padding: 0;
+}
+.announcement-list li {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 12px;
+  padding: 1rem;
+  margin-bottom: 1rem;
+  transition: all 0.25s ease;
+}
+.announcement-list li:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 0 15px rgba(106, 106, 255, 0.25);
+}
+.announcement-list h4 {
+  color: #fff;
+  margin-bottom: 0.3rem;
+}
+.announcement-list p {
+  color: #ccc;
+  font-size: 0.95rem;
+  margin-bottom: 0.5rem;
+}
+.meta {
+  display: flex;
+  justify-content: space-between;
+  color: #aaa;
+  font-size: 0.85rem;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .announcement-content {
+    padding: 1.5rem;
+  }
+  .announcement-form {
+    padding: 1.2rem;
+  }
+}

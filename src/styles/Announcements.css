@@ -1,0 +1,165 @@
+/* ===================================================================== */
+/* 📢 ANNOUNCEMENTS PAGE — SocioSphere                                   */
+/* ===================================================================== */
+
+/* 🌈 Page Wrapper */
+.announcements-wrapper {
+  display: flex;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #0f0f18 0%, #1a1a24 100%);
+  color: #fff;
+  font-family: "Poppins", sans-serif;
+  background-image: url("/src/assets/pattern.svg");
+  background-size: cover;
+  background-repeat: repeat;
+}
+
+/* 🧭 Main Section beside Sidebar */
+.announcements-main {
+  flex: 1;
+  margin-left: 200px;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+/* 📜 Scrollable Area */
+.announcements-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 100px 2.5rem 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+/* 🧊 Glass Card Base */
+.glass-card {
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+  padding: 1.8rem 2rem;
+  transition: all 0.3s ease;
+}
+.glass-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 25px rgba(0, 0, 0, 0.3);
+}
+
+/* 🏷️ Header */
+.announcements-header {
+  text-align: center;
+}
+
+.announcements-header h2 {
+  font-size: 1.8rem;
+  background: linear-gradient(90deg, #7a7aff, #b0b0ff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.announcements-header p {
+  color: #ccc;
+  font-size: 1rem;
+  margin-top: 8px;
+}
+
+/* 🧾 Announcement List */
+.announcement-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+/* 📜 Individual Card */
+.announcement-card {
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+/* 🔵 Unread Glow */
+.announcement-card.unread {
+  border-left: 4px solid #6a6aff;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* ⚪ Read Fade */
+.announcement-card.read {
+  opacity: 0.8;
+  border-left: 4px solid transparent;
+}
+
+/* 🏷️ Meta Row */
+.announcement-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.8rem;
+}
+
+.announcement-meta .society {
+  font-weight: 600;
+  color: #9a9aff;
+}
+
+.announcement-meta .type {
+  font-size: 0.8rem;
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-weight: 600;
+}
+
+.type.event {
+  background: rgba(0, 255, 128, 0.15);
+  color: #2aff9a;
+}
+
+.type.reminder {
+  background: rgba(255, 230, 0, 0.15);
+  color: #ffe600;
+}
+
+.type.info {
+  background: rgba(100, 180, 255, 0.15);
+  color: #6aa6ff;
+}
+
+/* 🧠 Title + Message */
+.announcement-card h3 {
+  color: #b0b0ff;
+  margin-bottom: 0.4rem;
+}
+
+.message {
+  color: #ddd;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  margin-bottom: 0.6rem;
+}
+
+/* 📅 Date */
+.date {
+  font-size: 0.8rem;
+  color: #aaa;
+}
+
+/* 🔘 Mark Button */
+.mark-btn {
+  position: absolute;
+  bottom: 1.2rem;
+  right: 1.5rem;
+  background: linear-gradient(90deg, #6a6aff, #8a8aff);
+  border: none;
+  color: white;
+  padding: 6px 14px;
+  border-radius: 10px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+.mark-btn:hover {
+  background: linear-gradient(90deg, #5a5aff, #7575ff);
+  transform: scale(1.05);
+}

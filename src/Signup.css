@@ -1,0 +1,182 @@
+/* 🌌 Full Page Background Setup */
+.signup-page {
+  height: 100vh;
+  width: 100vw;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  font-family: "Poppins", sans-serif;
+  color: #fff;
+  animation: fadeBg 1.2s ease-in-out;
+}
+
+/* 🔆 Smooth background appearance */
+@keyframes fadeBg {
+  from {
+    opacity: 0;
+    transform: scale(1.02);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* 📦 Main Signup Container */
+.signup-container {
+  background: rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(14px);
+  border-radius: 18px;
+  padding: 2.5rem 2.8rem;
+  width: 90%;
+  max-width: 440px;
+  box-shadow: 0 0 35px rgba(0, 0, 0, 0.6);
+  text-align: center;
+  transition: transform 0.3s ease;
+}
+
+/* Slight hover float effect */
+.signup-container:hover {
+  transform: translateY(-4px);
+}
+
+/* 🧢 Title Styling */
+.signup-title {
+  font-size: 2.1rem;
+  font-weight: 700;
+  margin-bottom: 1.8rem;
+  letter-spacing: 1px;
+  color: #ffffff;
+  text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+}
+
+/* 🧾 Form Layout */
+.signup-form {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+}
+
+/* 🏷️ Labels */
+.signup-form label {
+  font-weight: 600;
+  margin-top: 12px;
+  font-size: 0.95rem;
+}
+
+/* ✍️ Common Input + Select Styling */
+.signup-form input,
+.signup-form select {
+  padding: 10px 12px;
+  border: none;
+  border-radius: 8px;
+  margin-top: 6px;
+  background: rgba(255, 255, 255, 0.9);
+  color: #000;
+  width: 100%;
+  outline: none;
+  transition: all 0.2s ease;
+  font-size: 0.95rem;
+}
+
+.signup-form input:focus,
+.signup-form select:focus {
+  border: 2px solid #1e63b4;
+  background: #fff;
+}
+
+/* 📜 Dropdown Custom Look */
+.signup-form select {
+  appearance: none;
+  cursor: pointer;
+  background-image: linear-gradient(to right, #e8f0ff, #f8faff);
+}
+
+/* ⚡ Blue Signup Button */
+.signup-btn {
+  margin-top: 20px;
+  background: linear-gradient(135deg, #1e63b4, #0f417a);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 12px 0;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 1.05rem;
+  width: 100%;
+  transition: all 0.25s ease-in-out;
+  box-shadow: 0 4px 10px rgba(30, 99, 180, 0.4);
+}
+
+.signup-btn:hover {
+  background: linear-gradient(135deg, #154c8c, #0b355e);
+  box-shadow: 0 5px 15px rgba(21, 76, 140, 0.5);
+  transform: scale(1.02);
+}
+
+/* 🔄 Login Text + Button */
+.login-text {
+  margin-top: 1.5rem;
+  font-size: 0.9rem;
+  text-align: center;
+  color: #fff;
+}
+
+/* ❤️ Red Login Button */
+.login-btn {
+  background: #d62828;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 8px 18px;
+  cursor: pointer;
+  margin-left: 8px;
+  font-weight: bold;
+  transition: all 0.25s ease-in-out;
+  box-shadow: 0 3px 10px rgba(214, 40, 40, 0.4);
+}
+
+.login-btn:hover {
+  background: #a81818;
+  transform: scale(1.05);
+}
+
+/* 🌟 Entry Animations */
+.fade-in {
+  animation: fadeIn 0.9s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 🪄 Society Dropdown Slide-in Animation */
+.fade-slide {
+  animation: fadeSlide 0.5s ease-in-out;
+}
+
+@keyframes fadeSlide {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Optional: Add spacing for society field */
+.society-field {
+  margin-top: 10px;
+}

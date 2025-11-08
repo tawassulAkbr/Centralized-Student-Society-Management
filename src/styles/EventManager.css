@@ -1,0 +1,158 @@
+/* ============================================================
+ 🎨 EVENT MANAGER PAGE — PRESIDENT / HEAD
+ Dark navy gradient + glassmorphic animated form
+============================================================ */
+
+.eventmanager-wrapper {
+  display: flex;
+  height: 100vh;
+  width: 100%;
+  background: radial-gradient(circle at top left, #0a0a1a, #111133 60%, #060612 100%);
+  color: #fff;
+  font-family: "Poppins", sans-serif;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+/* Main Area beside Sidebar */
+.eventmanager-main {
+  flex-grow: 1;
+  margin-left: 220px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Content Wrapper */
+.eventmanager-content {
+  padding: 2rem 2.5rem;
+  margin-top: 80px;
+}
+
+/* Glassmorphic Base */
+.glassy {
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 6px 25px rgba(0, 0, 0, 0.3);
+  transition: all 0.3s ease;
+}
+
+/* Header */
+.eventmanager-header {
+  text-align: center;
+  margin-bottom: 2rem;
+  padding: 1.5rem;
+}
+.eventmanager-header h2 {
+  background: linear-gradient(90deg, #8a7aff, #6a6aff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-size: 1.8rem;
+  margin-bottom: 0.4rem;
+}
+.eventmanager-header p {
+  color: #bbb;
+}
+
+/* Form */
+.event-form {
+  padding: 2rem;
+  width: 100%;
+  max-width: 700px;
+  margin: 0 auto;
+}
+.event-form h3 {
+  text-align: center;
+  margin-bottom: 1.5rem;
+  color: #bcbcff;
+}
+.form-group {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 1rem;
+}
+.form-group label {
+  margin-bottom: 0.5rem;
+  font-weight: 500;
+  color: #ccc;
+}
+.form-group input,
+.form-group select,
+.form-group textarea {
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 10px;
+  padding: 10px;
+  font-size: 0.95rem;
+  outline: none;
+  transition: all 0.3s ease;
+}
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color: #6a6aff;
+  box-shadow: 0 0 8px rgba(106, 106, 255, 0.4);
+}
+
+/* Form Row (for Date + Time) */
+.form-row {
+  display: flex;
+  gap: 1.5rem;
+}
+.form-row .form-group {
+  flex: 1;
+}
+
+/* Image Preview */
+.image-preview {
+  margin-top: 1rem;
+  text-align: center;
+}
+.image-preview img {
+  width: 220px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 0 0 10px rgba(106, 106, 255, 0.3);
+}
+
+/* Submit Button */
+.create-btn {
+  display: block;
+  margin: 1.5rem auto 0;
+  background: linear-gradient(90deg, #6a6aff, #8a7aff);
+  border: none;
+  color: #fff;
+  padding: 12px 26px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+.create-btn:hover {
+  transform: translateY(-2px);
+  background: linear-gradient(90deg, #8a7aff, #6a6aff);
+  box-shadow: 0 0 15px rgba(106, 106, 255, 0.4);
+}
+
+/* Status Message */
+.status-message {
+  text-align: center;
+  color: #9fa9ff;
+  margin-top: 1rem;
+  font-weight: 500;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .eventmanager-content {
+    padding: 1.5rem;
+  }
+  .event-form {
+    padding: 1.2rem;
+  }
+  .form-row {
+    flex-direction: column;
+  }
+}

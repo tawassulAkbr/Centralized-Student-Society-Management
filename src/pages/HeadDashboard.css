@@ -1,0 +1,142 @@
+/* ============================================================
+ 🎨 HEAD DASHBOARD — PRESIDENT VIEW
+ Elegant navy-to-deep-blue gradient with glowing glassmorphic UI
+============================================================ */
+
+/* 🌌 Background Wrapper */
+.head-dashboard-wrapper {
+  display: flex;
+  height: 100vh;
+  width: 100%;
+  background: radial-gradient(circle at top left, #0a0a1a, #111133 60%, #060612 100%);
+  color: #fff;
+  font-family: "Poppins", sans-serif;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+/* 🧭 Main Area (beside sidebar) */
+.head-dashboard-main {
+  flex-grow: 1;
+  margin-left: 220px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 🧊 Content Area */
+.head-dashboard-content {
+  padding: 2rem 2.5rem;
+  margin-top: 80px;
+}
+
+/* 💎 Glassmorphic Card Base */
+.glassy {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 14px;
+  backdrop-filter: blur(14px);
+  box-shadow: 0 6px 25px rgba(0, 0, 0, 0.3);
+  transition: all 0.3s ease;
+}
+
+/* Header Section */
+.header-section {
+  text-align: center;
+  margin-bottom: 2rem;
+  padding: 1.5rem;
+}
+.header-section h2 {
+  background: linear-gradient(90deg, #8a7aff, #6a6aff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-size: 1.8rem;
+  margin-bottom: 0.5rem;
+}
+.header-section p {
+  color: #bbb;
+  font-size: 1rem;
+}
+
+/* KPI Summary Cards */
+.kpi-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+.kpi-card {
+  text-align: center;
+  padding: 1.2rem;
+  color: #e0e0ff;
+}
+.kpi-card h3 {
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+  color: #fff;
+}
+.kpi-card p {
+  color: #9fa9ff;
+}
+
+/* Charts Section */
+.charts-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+  gap: 2rem;
+  margin-bottom: 2rem;
+}
+.chart-card {
+  padding: 1.5rem;
+  text-align: center;
+}
+.chart-card h3 {
+  margin-bottom: 1rem;
+  font-weight: 600;
+  color: #cfcfff;
+}
+
+/* 📣 Announcements & Upcoming Event Section */
+.bottom-section {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+}
+.announcement-card,
+.upcoming-card {
+  padding: 1.5rem;
+}
+.announcement-card ul {
+  list-style: none;
+  padding: 0;
+  line-height: 1.6;
+  color: #ddd;
+}
+.manage-btn {
+  background: linear-gradient(90deg, #6a6aff, #8a7aff);
+  border: none;
+  padding: 10px 18px;
+  border-radius: 8px;
+  color: #fff;
+  font-weight: bold;
+  margin-top: 1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+.manage-btn:hover {
+  background: linear-gradient(90deg, #8a7aff, #6a6aff);
+  box-shadow: 0 0 15px rgba(106, 106, 255, 0.5);
+  transform: translateY(-2px);
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+  .head-dashboard-content {
+    padding: 1.5rem;
+  }
+  .charts-grid {
+    grid-template-columns: 1fr;
+  }
+  .kpi-cards {
+    grid-template-columns: 1fr 1fr;
+  }
+}

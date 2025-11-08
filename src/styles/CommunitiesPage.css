@@ -1,0 +1,135 @@
+/* ==========================================================
+   🌌 SOCIOSPHERE — COMMUNITIES PAGE STYLES
+   ----------------------------------------------------------
+   Matches My Societies styling:
+   - Deep dark gradient background
+   - Glassmorphic cards
+   - Smooth animation
+   ========================================================== */
+
+/* 🌑 Base Layout */
+.dashboard-wrapper {
+  display: flex;
+  height: 100vh;
+  width: 100%;
+  background: linear-gradient(145deg, #0b0b11 0%, #14141c 100%);
+  color: #fff;
+  font-family: "Poppins", sans-serif;
+  overflow: hidden;
+}
+
+/* 🧭 Main Section */
+.dashboard-main {
+  flex-grow: 1;
+  margin-left: 220px; /* for sidebar */
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+/* 🧊 Content Container */
+.communities-content {
+  padding: 2rem 2.5rem;
+  margin-top: 80px;
+  z-index: 2;
+}
+
+/* 🏷️ Header Section */
+.communities-header {
+  text-align: center;
+  margin-bottom: 2rem;
+  padding: 2rem;
+  border-radius: 16px;
+}
+.communities-header h2 {
+  font-size: 1.8rem;
+  color: #a5a6ff;
+  margin-bottom: 0.4rem;
+}
+.communities-header p {
+  font-size: 1rem;
+  color: #aaa;
+}
+
+/* 💎 Glassmorphic Card Base */
+.glass-card {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 16px;
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 4px 25px rgba(0, 0, 0, 0.35);
+  transition: all 0.3s ease;
+}
+
+/* 🪄 Hover Pop */
+.glass-card:hover {
+  box-shadow: 0 6px 30px rgba(106, 106, 255, 0.25);
+  transform: translateY(-4px);
+}
+
+/* 🧩 Communities Grid */
+.communities-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1.8rem;
+  margin-top: 1rem;
+}
+
+/* 🎴 Community Card */
+.community-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  color: #fff;
+}
+
+/* 🖼️ Image Styling */
+.community-image {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 12px;
+  margin-bottom: 1rem;
+}
+
+/* 📄 Info */
+.community-info h3 {
+  font-size: 1.2rem;
+  color: #cfcfff;
+  margin-bottom: 0.3rem;
+}
+.community-info p {
+  color: #aaa;
+  font-size: 0.9rem;
+  margin-bottom: 1rem;
+}
+
+/* 🔘 Join Button Styles */
+.join-btn {
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  transition: all 0.25s ease;
+}
+
+/* 🔵 Not Joined */
+.join-btn.not-joined {
+  background: linear-gradient(90deg, #6a6aff, #8a7aff);
+  color: white;
+}
+.join-btn.not-joined:hover {
+  background: linear-gradient(90deg, #8a7aff, #6a6aff);
+  transform: translateY(-2px);
+}
+
+/* 🟢 Joined State */
+.join-btn.joined {
+  background: linear-gradient(90deg, #2ecc71, #27ae60);
+  color: white;
+}
+.join-btn.joined:hover {
+  background: linear-gradient(90deg, #27ae60, #2ecc71);
+  transform: translateY(-2px);
+}
