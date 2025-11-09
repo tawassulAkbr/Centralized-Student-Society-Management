@@ -28,7 +28,7 @@
 /* 📦 Main Signup Container */
 .signup-container {
   background: rgba(0, 0, 0, 0.45);
-  backdrop-filter: blur(14px);
+  /* backdrop-filter : blur(14px); */
   border-radius: 18px;
   padding: 2.5rem 2.8rem;
   width: 90%;

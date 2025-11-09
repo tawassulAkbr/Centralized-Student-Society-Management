@@ -2,6 +2,16 @@ import React, { useState } from "react";
 import "./Signup.css";
 import bgImage from "./assets/bg.jpg";
 import { useNavigate } from "react-router-dom";
+import { auth , db , googleProvider } from "./firebase";
+
+
+
+import {
+  createUserWithEmailAndPassword,
+  signInWithPopup,
+  updateProfile,
+} from "firebase/auth";
+import { doc, setDoc } from "firebase/firestore";
 
 /**
  * 🎓 SOCIOSPHERE SIGNUP PAGE
@@ -39,8 +49,8 @@ export default function Signup() {
     });
   };
 
-  // ✅ Submit handler with validation
-  const handleSubmit = (e) => {
+  // ✅ Submit handler with Firebase integration
+  const handleSubmit = async (e) => {
     e.preventDefault();
 
     // Password validations
@@ -53,13 +63,11 @@ export default function Signup() {
       return;
     }
 
-    // Role validation
     if (!formData.role) {
       alert("⚠️ Please select your role!");
       return;
     }
 
-    // Society validation for Head or Team Member
     if (
       (formData.role === "Society Head" ||
         formData.role === "Society Team Member") &&
@@ -69,33 +77,79 @@ export default function Signup() {
       return;
     }
 
-    // ✅ Registration success
-    alert(
-      `🎉 Welcome, ${formData.name}! You have signed up as a ${formData.role}${
-        formData.society ? ` from ${formData.society}` : ""
-      }!`
-    );
+    try {
+      // 🔥 Create user in Firebase Auth
+      const userCredential = await createUserWithEmailAndPassword(
+        auth,
+        formData.email,
+        formData.password
+      );
 
-    // 🚀 Role-Based Navigation
-    switch (formData.role) {
-      case "Student":
-        navigate("/student-dashboard");
-        break;
+      // ✍️ Update user display name
+      await updateProfile(userCredential.user, {
+        displayName: formData.name,
+      });
 
-      case "Admin":
-        navigate("/admin-intro"); // future admin landing
-        break;
+      // 🗂️ Store user info in Firestore
+      await setDoc(doc(db, "users", userCredential.user.uid), {
+        name: formData.name,
+        email: formData.email,
+        role: formData.role,
+        society: formData.society || null,
+        createdAt: new Date(),
+      });
 
-      case "Society Head":
-        navigate("/admin-intro"); // cinematic loader → head dashboard
-        break;
+      alert(
+        `🎉 Welcome, ${formData.name}! You have signed up as a ${formData.role}${
+          formData.society ? ` from ${formData.society}` : ""
+        }!`
+      );
 
-      case "Society Team Member":
-        navigate("/my-societies");
-        break;
+      // 🚀 Role-Based Navigation
+      switch (formData.role) {
+        case "Student":
+          navigate("/student-dashboard");
+          break;
+        case "Admin":
+        case "Society Head":
+          navigate("/admin-intro");
+          break;
+        case "Society Team Member":
+          navigate("/my-societies");
+          break;
+        default:
+          navigate("/login");
+      }
+    } catch (error) {
+      console.error("Signup Error:", error);
+      alert("❌ Error creating account: " + error.message);
+    }
+  };
 
-      default:
-        navigate("/login");
+  // 🌐 Google Signup Handler
+  const handleGoogleSignup = async () => {
+    try {
+      const result = await signInWithPopup(auth, googleProvider);
+      const user = result.user;
+
+      // 🗂️ Save user data in Firestore
+      await setDoc(
+        doc(db, "users", user.uid),
+        {
+          name: user.displayName,
+          email: user.email,
+          role: "Student", // default role for Google signup
+          society: null,
+          createdAt: new Date(),
+        },
+        { merge: true }
+      );
+
+      alert(`🎉 Welcome, ${user.displayName}! Signed up with Google.`);
+      navigate("/student-dashboard");
+    } catch (error) {
+      console.error("Google Signup Error:", error);
+      alert("❌ Google signup failed: " + error.message);
     }
   };
 
@@ -200,6 +254,11 @@ export default function Signup() {
             SIGN UP
           </button>
         </form>
+
+        {/* 🟢 Google Sign-Up */}
+        <button onClick={handleGoogleSignup} className="signup-btn google-btn">
+          Sign Up with Google
+        </button>
 
         {/* 🔁 Redirect to Login */}
         <p className="login-text">
