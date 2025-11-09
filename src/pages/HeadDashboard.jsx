@@ -11,6 +11,7 @@ import {
   Tooltip,
   Legend,
 } from "chart.js";
+import { useNavigate } from "react-router-dom";
 
 import Sidebar from "../components/HeadSidebar";
 import Topbar from "../components/Topbar";
@@ -20,10 +21,9 @@ import "../styles/HeadDashboard.css";
 ChartJS.register(CategoryScale, LinearScale, BarElement, ArcElement, Title, Tooltip, Legend);
 
 export default function HeadDashboard() {
-  /**
-   * 📊 Mock data — temporary for UI visualization.
-   * Replace with backend API data when ready.
-   */
+  const navigate = useNavigate();
+
+  // 📊 Mock data
   const teamData = {
     Finance: 8,
     "Event Planning": 10,
@@ -35,10 +35,9 @@ export default function HeadDashboard() {
     "Public Relations": 5,
   };
 
-  const eventStats = [4, 6, 2, 5, 7, 3, 8]; // events per month (mock)
+  const eventStats = [4, 6, 2, 5, 7, 3, 8];
   const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul"];
 
-  // 🎨 Chart Configurations
   const barChartData = {
     labels: months,
     datasets: [
@@ -78,21 +77,23 @@ export default function HeadDashboard() {
 
   return (
     <div className="head-dashboard-wrapper">
-      {/* 🧭 Sidebar (fixed left) */}
       <Sidebar />
-
-      {/* 🌈 Main Dashboard Area */}
       <div className="head-dashboard-main">
         <Topbar />
 
-        {/* 🌟 Smooth fade-in transition for the main content */}
+        {/* 🚪 Logout Button */}
+        <div className="logout-container">
+          <button onClick={() => navigate("/logout")} className="logout-btn">
+            🔒 Logout
+          </button>
+        </div>
+
         <motion.div
           className="head-dashboard-content"
           initial={{ opacity: 0, y: 25 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, ease: "easeOut" }}
         >
-          {/* 🏷️ Header Section */}
           <section className="header-section glassy">
             <h2>Society Management Overview</h2>
             <p>
@@ -101,7 +102,6 @@ export default function HeadDashboard() {
             </p>
           </section>
 
-          {/* 🧮 KPI Summary Cards */}
           <div className="kpi-cards">
             {[
               { title: "Total Teams", value: "8" },
@@ -121,7 +121,6 @@ export default function HeadDashboard() {
             ))}
           </div>
 
-          {/* 📊 Charts Section */}
           <div className="charts-grid">
             <motion.div
               className="chart-card glassy"
@@ -144,12 +143,8 @@ export default function HeadDashboard() {
             </motion.div>
           </div>
 
-          {/* 📣 Announcements + Events Section */}
           <div className="bottom-section">
-            <motion.div
-              className="announcement-card glassy"
-              whileHover={{ scale: 1.02 }}
-            >
+            <motion.div className="announcement-card glassy" whileHover={{ scale: 1.02 }}>
               <h3>📣 Recent Announcements</h3>
               <ul>
                 <li>🎭 Drama Night postponed to 12th Nov</li>
@@ -157,10 +152,7 @@ export default function HeadDashboard() {
               </ul>
             </motion.div>
 
-            <motion.div
-              className="upcoming-card glassy"
-              whileHover={{ scale: 1.02 }}
-            >
+            <motion.div className="upcoming-card glassy" whileHover={{ scale: 1.02 }}>
               <h3>🎯 Upcoming Event</h3>
               <p>
                 <strong>IEEE Tech Symposium</strong> — 3rd Nov <br />

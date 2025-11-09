@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import Sidebar from "../components/Sidebar";
 import Topbar from "../components/Topbar";
 import "../styles/Settings.css";
@@ -17,6 +18,8 @@ import "../styles/Settings.css";
  */
 
 export default function Settings() {
+  const navigate = useNavigate();
+
   // 🧾 User settings state
   const [settings, setSettings] = useState({
     name: "Zubair Ahmed",
@@ -40,6 +43,9 @@ export default function Settings() {
     e.preventDefault();
     alert("✅ Settings saved successfully!");
   };
+
+  // 🚪 Logout handler – simply go to /logout (already wired in App.jsx)
+  const handleLogout = () => navigate("/logout");
 
   return (
     <div className="settings-wrapper">
@@ -128,6 +134,20 @@ export default function Settings() {
             {/* 💾 Save Button */}
             <button type="submit" className="save-btn">
               Save Changes
+            </button>
+
+            {/* 🚪 Logout Button */}
+            <button
+              type="button"
+              className="logout-btn"
+              onClick={handleLogout}
+              style={{
+                marginTop: "1rem",
+                backgroundColor: "#ff4d4f",
+                color: "#fff",
+              }}
+            >
+              🔒 Logout
             </button>
           </form>
         </div>

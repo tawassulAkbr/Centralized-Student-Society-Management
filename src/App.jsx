@@ -31,10 +31,12 @@ import Reports from "./pages/Reports";
 // Public Page
 import LandingPage from "./pages/LandingPage";
 
+// NEW – centralized logout
+import Logout from "./components/Logout";
+
 // Protected Route & Auth Context
 import { AuthProvider } from "./components/authContext.jsx";
 import ProtectedRoute from "./components/protectedRoute";
-
 
 function App() {
   return (
@@ -51,6 +53,9 @@ function App() {
             <Route path="/signup" element={<Signup />} />
             <Route path="/forgot-password" element={<ForgotPassword />} />
             <Route path="/reset-password" element={<ResetPassword />} />
+
+            {/* 🔒 Global logout route */}
+            <Route path="/logout" element={<Logout />} />
 
             {/* Student Area (Protected) */}
             <Route
