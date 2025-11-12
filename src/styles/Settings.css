@@ -1,17 +1,15 @@
 /* ===================================================================== */
-/* ⚙️ SETTINGS PAGE — SocioSphere                                       */
+/* ⚙️ SETTINGS PAGE — SocioSphere (Permanent Jet Black Theme)           */
 /* ===================================================================== */
 
 /* 🌈 Page Layout */
 .settings-wrapper {
   display: flex;
   min-height: 100vh;
-  background: linear-gradient(135deg, #0f0f18 0%, #1a1a24 100%);
-  color: #fff;
+  background: #000000; /* permanent jet black */
+  color: #e2e2f2;
   font-family: "Poppins", sans-serif;
-  background-image: url("/src/assets/pattern.svg");
-  background-size: cover;
-  background-repeat: repeat;
+  background-image: none; /* remove pattern */
 }
 
 /* 🧭 Main Section */
@@ -33,19 +31,21 @@
   gap: 2rem;
 }
 
-/* 🧊 Reusable Glassmorphic Style */
+/* 🧊 Glassmorphic Card */
 .glass-card {
-  background: rgba(255, 255, 255, 0.08);
-  border-radius: 16px;
-  backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+  background: #000000; /* jet black */
+  border-radius: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  box-shadow: 0 6px 25px rgba(0, 0, 0, 0.6);
   padding: 1.8rem 2rem;
-  transition: all 0.3s ease;
+  transition: none; /* remove hover effects */
 }
+
 .glass-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 12px 25px rgba(0, 0, 0, 0.3);
+  transform: none;
+  box-shadow: 0 6px 25px rgba(0, 0, 0, 0.6);
+  background: #000000; /* remain jet black */
+  border: 1px solid rgba(255, 255, 255, 0.05);
 }
 
 /* 🏷️ Header */
@@ -53,15 +53,14 @@
   text-align: center;
 }
 .settings-header h2 {
-  font-size: 1.8rem;
-  background: linear-gradient(90deg, #7a7aff, #b0b0ff);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+  font-size: 1.9rem;
+  color: #ffffff; /* permanent white text */
+  letter-spacing: 0.5px;
   margin-bottom: 0.4rem;
 }
 .settings-header p {
-  color: #ccc;
-  font-size: 1rem;
+  color: #aaa; /* slightly lighter for readability */
+  font-size: 0.95rem;
   margin-top: 6px;
 }
 
@@ -69,7 +68,7 @@
 .settings-form {
   display: flex;
   flex-direction: column;
-  gap: 1.2rem;
+  gap: 1.3rem;
 }
 
 /* 🧩 Form Group */
@@ -82,24 +81,26 @@
 .form-group label {
   font-weight: 600;
   font-size: 0.95rem;
+  color: #ccc;
 }
 
 .form-group input,
 .form-group select {
   padding: 10px 12px;
   border-radius: 10px;
-  border: none;
+  border: 1px solid rgba(255, 255, 255, 0.1);
   outline: none;
-  background: rgba(255, 255, 255, 0.12);
-  color: #fff;
+  background: #0a0a0a; /* dark input background */
+  color: #f0f0f0;
   font-size: 0.95rem;
-  transition: all 0.25s ease;
+  transition: none; /* remove focus effect */
 }
 
 .form-group input:focus,
 .form-group select:focus {
-  border: 1px solid #6a6aff;
-  background: rgba(255, 255, 255, 0.18);
+  border: 1px solid #fff;
+  background: #0a0a0a;
+  box-shadow: none;
 }
 
 /* 🌗 Toggle Row */
@@ -110,28 +111,29 @@
 }
 
 .toggle-row input[type="checkbox"] {
-  width: 20px;
-  height: 20px;
+  width: 22px;
+  height: 22px;
   cursor: pointer;
-  accent-color: #6a6aff;
+  accent-color: #fff; /* white toggle */
 }
 
 /* 💾 Save Button */
 .save-btn {
   align-self: flex-end;
   margin-top: 10px;
-  background: linear-gradient(90deg, #6a6aff, #8a8aff);
+  background: #111111; /* jet black button */
   border: none;
   color: white;
-  padding: 10px 20px;
+  padding: 11px 22px;
   border-radius: 12px;
   font-weight: 600;
   cursor: pointer;
-  transition: all 0.3s ease;
+  transition: none; /* remove hover */
+  box-shadow: 0 4px 10px rgba(255, 255, 255, 0.1);
 }
 
 .save-btn:hover {
-  background: linear-gradient(90deg, #5a5aff, #7575ff);
-  transform: scale(1.05);
-  box-shadow: 0 0 10px rgba(106, 106, 255, 0.4);
+  background: #111111; /* remains jet black */
+  transform: none;
+  box-shadow: 0 4px 10px rgba(255, 255, 255, 0.1);
 }

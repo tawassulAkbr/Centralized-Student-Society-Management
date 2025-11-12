@@ -5,6 +5,7 @@ import { AnimatePresence } from "framer-motion";
 import IntroLoader from "./pages/IntroLoader";
 
 // Auth
+import './App.css'
 import Login from "./Login";
 import Signup from "./Signup";
 import ForgotPassword from "./ForgotPassword";

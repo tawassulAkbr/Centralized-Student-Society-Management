@@ -1,17 +1,16 @@
 /* ===================================================================== */
-/* 📢 ANNOUNCEMENTS PAGE — SocioSphere                                   */
+/* 🖤 ANNOUNCEMENTS PAGE — SocioSphere (Deep Dark Version) */
 /* ===================================================================== */
 
-/* 🌈 Page Wrapper */
 .announcements-wrapper {
   display: flex;
   min-height: 100vh;
-  background: linear-gradient(135deg, #0f0f18 0%, #1a1a24 100%);
-  color: #fff;
+  background: linear-gradient(180deg, #050509 0%, #0a0a10 100%);
+  color: #d0d0d0;
   font-family: "Poppins", sans-serif;
-  background-image: url("/src/assets/pattern.svg");
   background-size: cover;
-  background-repeat: repeat;
+  background-repeat: no-repeat;
+  overflow: hidden;
 }
 
 /* 🧭 Main Section beside Sidebar */
@@ -31,39 +30,50 @@
   display: flex;
   flex-direction: column;
   gap: 2rem;
+  scrollbar-width: thin;
+  scrollbar-color: #3a3a3a transparent;
 }
 
-/* 🧊 Glass Card Base */
+.announcements-content::-webkit-scrollbar {
+  width: 6px;
+}
+.announcements-content::-webkit-scrollbar-thumb {
+  background: #2a2a2a;
+  border-radius: 10px;
+}
+
+/* 🧊 Glass Card */
 .glass-card {
-  background: rgba(255, 255, 255, 0.08);
-  border-radius: 16px;
-  backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+  background: rgba(15, 15, 20, 0.6);
+  backdrop-filter: blur(10px);
+  border-radius: 14px;
+  border: 1px solid rgba(60, 60, 60, 0.4);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.6);
   padding: 1.8rem 2rem;
   transition: all 0.3s ease;
 }
+
 .glass-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 12px 25px rgba(0, 0, 0, 0.3);
+  transform: translateY(-3px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.7);
+  background: rgba(18, 18, 25, 0.7);
 }
 
 /* 🏷️ Header */
 .announcements-header {
   text-align: center;
 }
-
 .announcements-header h2 {
-  font-size: 1.8rem;
-  background: linear-gradient(90deg, #7a7aff, #b0b0ff);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+  font-size: 2rem;
+  color: #8b8bff;
+  margin-bottom: 0.6rem;
+  letter-spacing: 1px;
 }
-
 .announcements-header p {
-  color: #ccc;
+  color: #888;
   font-size: 1rem;
-  margin-top: 8px;
+  max-width: 600px;
+  margin: 0 auto 1.2rem;
 }
 
 /* 🧾 Announcement List */
@@ -76,22 +86,28 @@
 /* 📜 Individual Card */
 .announcement-card {
   position: relative;
+  border-radius: 12px;
+  background: rgba(20, 20, 30, 0.7);
+  padding: 1.6rem 2rem 2.2rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
   transition: all 0.3s ease;
 }
-
-/* 🔵 Unread Glow */
-.announcement-card.unread {
-  border-left: 4px solid #6a6aff;
-  background: rgba(255, 255, 255, 0.1);
+.announcement-card:hover {
+  transform: translateY(-3px);
+  background: rgba(25, 25, 35, 0.75);
 }
 
-/* ⚪ Read Fade */
+/* 🔵 Unread & Read States */
+.announcement-card.unread {
+  border-left: 4px solid #6f6fff;
+  background: rgba(35, 35, 50, 0.75);
+}
 .announcement-card.read {
-  opacity: 0.8;
+  opacity: 0.9;
   border-left: 4px solid transparent;
 }
 
-/* 🏷️ Meta Row */
+/* 🏷️ Meta Info */
 .announcement-meta {
   display: flex;
   justify-content: space-between;
@@ -101,65 +117,63 @@
 
 .announcement-meta .society {
   font-weight: 600;
-  color: #9a9aff;
+  color: #9b9bff;
 }
 
 .announcement-meta .type {
   font-size: 0.8rem;
   padding: 4px 10px;
-  border-radius: 12px;
+  border-radius: 8px;
   font-weight: 600;
 }
 
+/* 🟢 Type Colors */
 .type.event {
-  background: rgba(0, 255, 128, 0.15);
-  color: #2aff9a;
+  background: rgba(0, 180, 100, 0.1);
+  color: #35d993;
 }
-
 .type.reminder {
-  background: rgba(255, 230, 0, 0.15);
-  color: #ffe600;
+  background: rgba(255, 220, 0, 0.1);
+  color: #ffde33;
 }
-
 .type.info {
-  background: rgba(100, 180, 255, 0.15);
-  color: #6aa6ff;
+  background: rgba(120, 180, 255, 0.1);
+  color: #7aa8ff;
 }
 
 /* 🧠 Title + Message */
 .announcement-card h3 {
-  color: #b0b0ff;
-  margin-bottom: 0.4rem;
+  color: #9a99ff;
+  font-size: 1.05rem;
+  margin-bottom: 4px;
 }
-
 .message {
-  color: #ddd;
+  color: #bdbdbd;
   font-size: 0.9rem;
   line-height: 1.5;
-  margin-bottom: 0.6rem;
+  margin-bottom: 0.8rem;
 }
-
-/* 📅 Date */
 .date {
   font-size: 0.8rem;
-  color: #aaa;
+  color: #999;
 }
 
-/* 🔘 Mark Button */
+/* 🔘 Mark as Read Button */
 .mark-btn {
   position: absolute;
   bottom: 1.2rem;
   right: 1.5rem;
-  background: linear-gradient(90deg, #6a6aff, #8a8aff);
-  border: none;
-  color: white;
+  background: #262640;
+  color: #bfbfff;
+  border: 1px solid #343458;
   padding: 6px 14px;
-  border-radius: 10px;
+  border-radius: 8px;
   font-weight: 500;
   cursor: pointer;
   transition: all 0.3s ease;
+  font-size: 0.85rem;
 }
 .mark-btn:hover {
-  background: linear-gradient(90deg, #5a5aff, #7575ff);
-  transform: scale(1.05);
+  background: #343458;
+  color: #e0e0ff;
 }

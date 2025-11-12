@@ -5,26 +5,13 @@ import { Chart as ChartJS, CategoryScale, LinearScale, ArcElement, BarElement, T
 import Sidebar from "../components/HeadSidebar";
 import Topbar from "../components/Topbar";
 import "../styles/Reports.css";
+import jsPDF from "jspdf";
 
 // ✅ Chart.js registration
 ChartJS.register(CategoryScale, LinearScale, ArcElement, BarElement, Tooltip, Legend);
 
-/**
- * 📑 REPORTS & INSIGHTS PAGE — PRESIDENT / HEAD VIEW
- * ------------------------------------------------------------
- * Used for:
- *  - Viewing overall society performance
- *  - Exporting summary reports
- *  - Analyzing team distribution and engagement
- *
- * Includes:
- *  - KPI Cards
- *  - Participation Charts
- *  - Download Report mock button
- */
-
 export default function Reports() {
-  // 📊 Mock analytics data
+  // 📊 Mock chart data
   const activityData = {
     labels: ["Finance", "Event Planning", "Media", "Technical", "Marketing", "Outreach"],
     datasets: [
@@ -44,22 +31,30 @@ export default function Reports() {
       {
         label: "Members per Team",
         data: [10, 14, 8, 12, 9],
-        backgroundColor: [
-          "#6a6aff",
-          "#8a7aff",
-          "#9fa9ff",
-          "#7272ff",
-          "#5a5aff",
-        ],
+        backgroundColor: ["#6a6aff", "#8a7aff", "#9fa9ff", "#7272ff", "#5a5aff"],
         borderColor: "#0f0f18",
         borderWidth: 2,
       },
     ],
   };
 
-  // 📂 Mock report download
+  // 📥 Download PDF
   const handleDownload = () => {
-    alert("📥 Report export feature coming soon!");
+    const doc = new jsPDF();
+
+    // Title
+    doc.setFontSize(18);
+    doc.text("Society Performance Report", 20, 20);
+
+    // Report summary
+    doc.setFontSize(12);
+    doc.text("Total Members: 52", 20, 40);
+    doc.text("Events Conducted: 18", 20, 50);
+    doc.text("Engagement Rate: 87%", 20, 60);
+    doc.text("Overall Growth: +12%", 20, 70);
+
+    // Save PDF
+    doc.save("Society_Report.pdf");
   };
 
   return (
@@ -74,17 +69,16 @@ export default function Reports() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
         >
-          {/* 🏷️ Header */}
+          {/* Header */}
           <section className="reports-header glassy">
             <h2>Society Performance Reports</h2>
             <p>
               Comprehensive insights into your society’s performance, team
-              activity, and event impact — all centralized in{" "}
-              <strong>SocioSphere</strong>.
+              activity, and event impact — all centralized in <strong>SocioSphere</strong>.
             </p>
           </section>
 
-          {/* 🧠 KPI Summary Cards */}
+          {/* KPI Cards */}
           <div className="report-cards">
             <motion.div className="report-card glassy" whileHover={{ scale: 1.05 }}>
               <h4>Total Members</h4>
@@ -104,7 +98,7 @@ export default function Reports() {
             </motion.div>
           </div>
 
-          {/* 📈 Charts Section */}
+          {/* Charts */}
           <div className="reports-charts">
             <motion.div className="chart-box glassy" whileHover={{ scale: 1.02 }}>
               <h3>Team Activity Overview</h3>
@@ -117,13 +111,10 @@ export default function Reports() {
             </motion.div>
           </div>
 
-          {/* 📥 Download Section */}
+          {/* Download Section */}
           <motion.div className="download-section glassy" whileHover={{ scale: 1.02 }}>
             <h3>Export Your Report</h3>
-            <p>
-              Download performance summaries or share with your society
-              stakeholders for insights and planning.
-            </p>
+            <p>Download performance summaries or share with your society stakeholders.</p>
             <button className="download-btn" onClick={handleDownload}>
               Download Report
             </button>

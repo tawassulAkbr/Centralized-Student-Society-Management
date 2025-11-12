@@ -1,66 +1,92 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { useNavigate } from "react-router-dom";
 import "../styles/AdminIntroLoader.css";
 
-/**
- * 💠 ADMIN INTRO LOADER
- * ------------------------------------------------------------
- * A cinematic loading screen for SocioSphere (President / Head view).
- * Displays a glowing animated brand logo with pulse and motion
- * before entering the main admin dashboard.
- */
-
 export default function AdminIntroLoader() {
   const navigate = useNavigate();
+  const [loading, setLoading] = useState(true);
+  const [password, setPassword] = useState("");
+  const [error, setError] = useState("");
+  const [authenticated, setAuthenticated] = useState(false);
 
-  // ⏳ Redirect after animation completes
+  const SECURITY_PASSWORD = "admin123"; // Change to your desired password
+
+  // ⏳ Show loader for 4 seconds
   useEffect(() => {
-    const timer = setTimeout(() => navigate("/team-analytics"), 4000);
+    const timer = setTimeout(() => setLoading(false), 4000);
     return () => clearTimeout(timer);
-  }, [navigate]);
+  }, []);
 
-  return (
-    <div className="intro-loader">
-      {/* 🌌 Background Gradient Animation */}
-      <motion.div
-        className="intro-bg"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 1 }}
-      />
+  // Handle password submission
+  const handlePasswordSubmit = (e) => {
+    e.preventDefault();
+    if (password === SECURITY_PASSWORD) {
+      setError("");
+      setAuthenticated(true);
+      navigate("/team-analytics"); // Redirect after successful entry
+    } else {
+      setError("Incorrect password!");
+    }
+  };
 
-      {/* 💎 Glowing Logo */}
-      <motion.h1
-        className="intro-logo"
-        initial={{ opacity: 0, scale: 0.8 }}
-        animate={{ opacity: 1, scale: 1 }}
-        transition={{ duration: 1.2, ease: "easeOut" }}
-      >
-        SocioSphere
-      </motion.h1>
+  if (loading) {
+    return (
+      <div className="intro-loader">
+        <motion.div
+          className="intro-bg"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 1 }}
+        />
+        <motion.h1
+          className="intro-logo"
+          initial={{ opacity: 0, scale: 0.8 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 1.2, ease: "easeOut" }}
+        >
+          SocioSphere
+        </motion.h1>
+        <motion.div
+          className="intro-circle outer"
+          animate={{ rotate: 360 }}
+          transition={{ duration: 8, repeat: Infinity, ease: "linear" }}
+        />
+        <motion.div
+          className="intro-circle inner"
+          animate={{ rotate: -360 }}
+          transition={{ duration: 10, repeat: Infinity, ease: "linear" }}
+        />
+        <motion.p
+          className="intro-tagline"
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 1.5, duration: 1 }}
+        >
+          Empowering Communities. Elevating Leadership.
+        </motion.p>
+      </div>
+    );
+  }
 
-      {/* 🌐 Rotating Circles */}
-      <motion.div
-        className="intro-circle outer"
-        animate={{ rotate: 360 }}
-        transition={{ duration: 8, repeat: Infinity, ease: "linear" }}
-      />
-      <motion.div
-        className="intro-circle inner"
-        animate={{ rotate: -360 }}
-        transition={{ duration: 10, repeat: Infinity, ease: "linear" }}
-      />
+  // Show password entry form after loader
+  if (!authenticated) {
+    return (
+      <div className="intro-loader">
+        <div className="gate-box">
+          <h2>Enter Admin Security Password</h2>
+          <input
+            type="password"
+            placeholder="Security Password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+          />
+          <button onClick={handlePasswordSubmit}>Submit</button>
+          {error && <p className="error">{error}</p>}
+        </div>
+      </div>
+    );
+  }
 
-      {/* ✨ Tagline */}
-      <motion.p
-        className="intro-tagline"
-        initial={{ opacity: 0, y: 10 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 1.5, duration: 1 }}
-      >
-        Empowering Communities. Elevating Leadership.
-      </motion.p>
-    </div>
-  );
+  return null; // This is optional, because after authentication, the navigate() will redirect
 }
