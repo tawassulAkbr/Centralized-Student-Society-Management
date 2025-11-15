@@ -1,59 +1,58 @@
 import React, { useEffect, useState } from "react";
-import { Search, Bell } from "lucide-react";
+import { Bell } from "lucide-react";
+import { useNavigate } from "react-router-dom";
 import "../dashboard.css";
 import { getAuth } from "firebase/auth";
 import { getFirestore, doc, getDoc } from "firebase/firestore";
-import { app } from "../firebase"; // make sure path is correct
+import { app } from "../firebase";
 
 export default function Topbar() {
-  const [role, setRole] = useState(""); // store user role
+  const [userName, setUserName] = useState("");
   const auth = getAuth(app);
   const db = getFirestore(app);
+  const navigate = useNavigate();
 
   useEffect(() => {
-    const fetchUserRole = async () => {
+    const fetchUserName = async () => {
       if (!auth.currentUser) return;
-
       try {
-        const userDocRef = doc(db, "users", auth.currentUser.uid); // your Firestore user doc
+        const userDocRef = doc(db, "users", auth.currentUser.uid);
         const userSnapshot = await getDoc(userDocRef);
-
         if (userSnapshot.exists()) {
           const userData = userSnapshot.data();
-          setRole(userData.role || "User"); // default to "User" if role missing
+          setUserName(userData.name || "");
         } else {
-          setRole("User");
+          setUserName("");
         }
       } catch (error) {
-        console.error("Error fetching user role:", error);
-        setRole("User");
+        console.error("Error fetching user name:", error);
+        setUserName("");
       }
     };
-
-    fetchUserRole();
+    fetchUserName();
   }, [auth, db]);
+
+  const handleNotificationClick = () => {
+    navigate("/announcements");
+  };
 
   return (
     <header className="topbar">
-      {/* Left Section */}
       <div className="topbar-left">
-        <h1 className="topbar-title">{role}</h1>
+        {userName && <h1 className="topbar-username">Welcome, {userName}</h1>}
       </div>
 
-      {/* Right Section */}
       <div className="topbar-right">
-        <button className="icon-btn" title="Search">
-          <Search size={20} />
-        </button>
-        <button className="icon-btn" title="Notifications">
+        <button
+          className="icon-btn"
+          title="Notifications"
+          onClick={handleNotificationClick}
+        >
           <Bell size={20} />
         </button>
+
         <div className="profile-pic">
-          <img
-            src="/src/assets/profile.png"
-            alt="Profile"
-            title="View Profile"
-          />
+          <img src="/src/assets/profile.png" alt="Profile" title="View Profile" />
         </div>
       </div>
     </header>
