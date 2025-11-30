@@ -1,8 +1,8 @@
 /* ============================================================
-   🌌 SOCIOSPHERE — SIGNUP PAGE (FINAL COMPLETE CSS)
+   🌌 SOCIOSPHERE — SIGNUP PAGE (Updated for Max Visibility and Clarity)
    ============================================================ */
 
-   .signup-page {
+.signup-page {
     min-height: 100vh;
     width: 100%;
     display: flex;
@@ -14,70 +14,79 @@
   
     font-family: "Poppins", sans-serif;
     padding: 20px;
-  }
+}
   
-  /* Signup Card */
-  .signup-container {
+/* Signup Card */
+.signup-container {
     width: 450px;
     background: rgba(255, 255, 255, 0.08);
     padding: 40px;
     border-radius: 15px;
     backdrop-filter: blur(12px);
-    color: #ffffff;
+    color: #ffffff; /* General text color remains white */
     box-shadow: 0px 0px 30px rgba(0, 0, 0, 0.45);
   
     /* Center nicely */
     display: flex;
     flex-direction: column;
     align-items: center;
-  }
+}
   
-  /* Title */
-  .signup-title {
-    color: #fff;
+/* Title */
+.signup-title {
+    /* Title color set back to white with shadow for aesthetic visibility */
+    color: #ffffff; 
     font-size: 28px;
     margin-bottom: 25px;
     font-weight: 600;
     text-align: center;
-  }
+    text-shadow: 0 0 5px rgba(0, 0, 0, 0.8); 
+}
   
-  /* Label */
-  label {
+/* Label (Full Name, Email Address, etc.) */
+label {
     width: 100%;
-    color: #e8e8e8;
-    font-weight: 500;
+    /* FINAL CHANGE: Set to bright neon blue for maximum contrast */
+    color: #4fa3ff; 
+    font-weight: 700; 
     margin-bottom: 8px;
     display: block;
-  }
+}
   
-  /* Input fields */
-  input,
-  select {
+/* Input fields */
+input,
+select {
     width: 100%;
     padding: 12px;
     border-radius: 8px;
-    border: 1px solid rgba(255, 255, 255, 0.25);
+    
+    /* Borders brightened (opacity increased to 60%) */
+    border: 1px solid rgba(255, 255, 255, 0.6); 
+    
     background: rgba(255, 255, 255, 0.14);
     color: #fff;
     outline: none;
     margin-bottom: 18px;
     transition: 0.2s;
-  }
+}
   
-  input:focus,
-  select:focus {
+input:focus,
+select:focus {
     background: rgba(255, 255, 255, 0.23);
-    border-color: #1e63b4;
-  }
+    /* Focus border remains bright blue */
+    border-color: #4fa3ff; 
+}
   
-  input::placeholder {
-    color: rgba(255, 255, 255, 0.7);
-  }
+input::placeholder {
+    /* Increased placeholder visibility */
+    color: rgba(255, 255, 255, 0.85);
+    font-weight: 400;
+}
   
-  /* ============================================================
+/* ============================================================
      📝 TEXTAREA — BLACK TEXT ONLY
      ============================================================ */
-  textarea {
+textarea {
     width: 100%;
     height: 130px;
     padding: 12px;
@@ -88,20 +97,20 @@
     resize: vertical;
     outline: none;
     margin-bottom: 18px;
-  }
+}
   
-  textarea:focus {
+textarea:focus {
     border-color: #1e63b4 !important;
-  }
+}
   
-  textarea::placeholder {
+textarea::placeholder {
     color: #555 !important;
-  }
+}
   
-  /* ============================================================
+/* ============================================================
      🔘 SUBMIT BUTTON (FULL WIDTH)
      ============================================================ */
-  .submit-btn {
+.submit-btn {
     width: 100% !important;
     padding: 12px;
     border: none;
@@ -112,16 +121,16 @@
     cursor: pointer;
     margin-top: 10px;
     transition: 0.3s;
-  }
+}
   
-  .submit-btn:hover {
+.submit-btn:hover {
     background: #174f90;
-  }
+}
   
-  /* ============================================================
+/* ============================================================
      🔘 GOOGLE LOGIN BUTTON (FULL WIDTH)
      ============================================================ */
-  .google-btn {
+.google-btn {
     width: 100% !important;
     padding: 12px;
     margin-top: 15px;
@@ -137,25 +146,24 @@
     align-items: center;
     gap: 10px;
     transition: 0.2s;
-  }
+}
   
-  .google-btn:hover {
+.google-btn:hover {
     background: #f1f1f1;
-  }
+}
   
-  /* Bottom text link */
-  .signup-bottom-text {
+/* Bottom text link */
+.signup-bottom-text {
     margin-top: 20px;
     text-align: center;
-  }
+}
   
-  .signup-bottom-text a {
+.signup-bottom-text a {
     color: #4fa3ff;
     text-decoration: none;
     font-weight: 500;
-  }
+}
   
-  .signup-bottom-text a:hover {
+.signup-bottom-text a:hover {
     text-decoration: underline;
-  }
-  
+}

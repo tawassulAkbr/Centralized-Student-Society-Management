@@ -10,8 +10,8 @@
 /* 🌑 Base Layout */
 .dashboard-wrapper {
   display: flex;
-  height: 100vh;
-  width: 100%;
+  height: auto;
+  width: auto;
   background: linear-gradient(145deg, #0b0b11 0%, #14141c 100%);
   color: #fff;
   font-family: "Poppins", sans-serif;
@@ -21,7 +21,7 @@
 /* 🧭 Main Section */
 .dashboard-main {
   flex-grow: 1;
-  margin-left: 220px; /* for sidebar */
+  margin-left: 20px; /* for sidebar */
   display: flex;
   flex-direction: column;
   position: relative;
@@ -30,15 +30,15 @@
 /* 🧊 Content Container */
 .communities-content {
   padding: 2rem 2.5rem;
-  margin-top: 80px;
+  margin-top: 50px;
   z-index: 2;
 }
 
 /* 🏷️ Header Section */
 .communities-header {
   text-align: center;
-  margin-bottom: 2rem;
-  padding: 2rem;
+  margin-bottom: 1rem;
+  padding: 1rem;
   border-radius: 16px;
 }
 .communities-header h2 {
@@ -55,7 +55,6 @@
 .glass-card {
   background: rgba(255, 255, 255, 0.05);
   border-radius: 16px;
-  backdrop-filter: blur(16px);
   border: 1px solid rgba(255, 255, 255, 0.08);
   box-shadow: 0 4px 25px rgba(0, 0, 0, 0.35);
   transition: all 0.3s ease;
@@ -71,8 +70,7 @@
 .communities-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-  gap: 1.8rem;
-  margin-top: 1rem;
+  gap: 1.5rem;
 }
 
 /* 🎴 Community Card */
@@ -86,7 +84,7 @@
 /* 🖼️ Image Styling */
 .community-image {
   width: 100%;
-  height: 160px;
+  height: 130px;
   object-fit: cover;
   border-radius: 12px;
   margin-bottom: 1rem;
