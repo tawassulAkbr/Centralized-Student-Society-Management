@@ -1,106 +1,123 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 import {
-  Home,
-  Users,
-  CalendarDays,
-  MessageSquare,
-  Bell,
-  Settings,
-  LogOut,
-  ChevronLeft,
-  ChevronRight,
-  Search,
+  Home, Users, CalendarDays, MessageSquare, Settings, LogOut,
+  ChevronLeft, ChevronRight, MessageCircle, LayoutDashboard,
+  Megaphone, Briefcase, FileText, BarChart3, Bell, ShieldAlert
 } from "lucide-react";
+import { doc, getDoc } from "firebase/firestore";
+import { getAuth } from "firebase/auth";
+import { db } from "../firebase";
 import "../dashboard.css";
 
 export default function Sidebar() {
   const navigate = useNavigate();
   const location = useLocation();
-
   const [collapsed, setCollapsed] = useState(false);
-  const [search, setSearch] = useState("");
+  const [userRole, setUserRole] = useState("Student");
+  const [hasTeam, setHasTeam] = useState(false);
 
-  const menuItems = [
-    { name: "Dashboard", icon: <Home size={18} />, path: "/student-dashboard" },
-    { name: "All Communities", icon: <Users size={18} />, path: "/communities" },
-    { name: "My Societies", icon: <MessageSquare size={18} />, path: "/my-societies" },
-    { name: "Events", icon: <CalendarDays size={18} />, path: "/events" },
-    { name: "Announcements", icon: <Bell size={18} />, path: "/announcements" },
-    { name: "Settings", icon: <Settings size={18} />, path: "/settings" },
-  ];
+  const auth = getAuth();
 
-  const filteredItems = menuItems.filter((item) =>
-    item.name.toLowerCase().includes(search.toLowerCase())
-  );
+  useEffect(() => {
+    const role = localStorage.getItem("verifiedRole") || "Student";
+    setUserRole(role);
+
+    const checkTeamStatus = async () => {
+        const user = auth.currentUser;
+        if (user) {
+            try {
+                const docSnap = await getDoc(doc(db, "users", user.uid));
+                if (docSnap.exists() && docSnap.data().teamId) {
+                    setHasTeam(true);
+                }
+            } catch (e) { console.error(e); }
+        }
+    };
+    checkTeamStatus();
+  }, [auth.currentUser]);
+
+  const getMenuItems = () => {
+    const roleLower = userRole.toLowerCase();
+
+    // 1. ADMIN
+    if (roleLower === "admin") {
+      return [
+        { name: "Control Panel", icon: <LayoutDashboard size={20} />, path: "/admin-dashboard" },
+        { name: "Event Requests", icon: <FileText size={20} />, path: "/event-manager" },
+        { name: "Feedback & Issues", icon: <ShieldAlert size={20} />, path: "/admin-feedback" },
+        { name: "Settings", icon: <Settings size={20} />, path: "/settings" },
+      ];
+    }
+
+    // 2. SOCIETY HEAD
+    if (roleLower.includes("head") || roleLower.includes("president")) {
+      return [
+        { name: "Head Dashboard", icon: <LayoutDashboard size={20} />, path: "/dashboard" },
+        { name: "Manage Teams", icon: <Briefcase size={20} />, path: "/team-management" },
+        { name: "Team Analytics", icon: <BarChart3 size={20} />, path: "/team-analytics" },
+        { name: "Event Proposal", icon: <FileText size={20} />, path: "/event-proposal" },
+        { name: "Event Attendees", icon: <Users size={20} />, path: "/event-attendees" },
+        { name: "Announcements", icon: <Bell size={20} />, path: "/announcement-manager" },
+        
+        // 👇 NEW LINK FOR HEADS
+        { name: "Student Feedback", icon: <MessageSquare size={20} />, path: "/society-feedback" },
+        
+        { name: "Reports (Download)", icon: <BarChart3 size={20} />, path: "/reports" },
+        { name: "Settings", icon: <Settings size={20} />, path: "/settings" },
+      ];
+    }
+
+    // 3. STUDENT / TEAM MEMBER
+    const items = [
+      { name: "Dashboard", icon: <Home size={20} />, path: "/student-dashboard" },
+      { name: "All Communities", icon: <Users size={20} />, path: "/communities" },
+      { name: "Events", icon: <CalendarDays size={20} />, path: "/events" },
+    ];
+
+    if (hasTeam || roleLower.includes("team")) {
+        items.push({ name: "Team Chat", icon: <MessageCircle size={20} />, path: "/team-chat" });
+    }
+
+    items.push({ name: "Settings", icon: <Settings size={20} />, path: "/settings" });
+
+    return items;
+  };
+
+  const menuItems = getMenuItems();
 
   return (
-    <aside className={`sleek-sidebar ${collapsed ? "collapsed" : ""}`}>
-      {/* Collapse Toggle */}
-      <button
-        className="collapse-btn"
-        onClick={() => setCollapsed(!collapsed)}
-        title={collapsed ? "Expand sidebar" : "Collapse sidebar"}
-      >
-        {collapsed ? <ChevronRight size={20} /> : <ChevronLeft size={20} />}
-      </button>
-
-      {/* Logo Section */}
-      {!collapsed && (
-        <div className="sidebar-logo">
-          <h2 className="logo-text">SocioSphere</h2>
-        </div>
-      )}
-
-      {/* Search Bar */}
-      <div className="sidebar-search">
-        <Search size={18} color="#888" />
-        {!collapsed && (
-          <input
-            type="text"
-            placeholder="Search..."
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-          />
-        )}
+    <div className={`sleek-sidebar ${collapsed ? "collapsed" : ""}`}>
+      <div className="sidebar-header">
+        {!collapsed && <h2>Socio<span style={{ color: '#6a6aff' }}>Sphere</span></h2>}
+        <button className="collapse-btn" onClick={() => setCollapsed(!collapsed)}>
+          {collapsed ? <ChevronRight size={20} /> : <ChevronLeft size={20} />}
+        </button>
       </div>
 
-      {/* Menu Items */}
       <nav className="sidebar-menu">
-        {filteredItems.map((item, i) => {
+        {menuItems.map((item, index) => {
           const isActive = location.pathname === item.path;
           return (
             <button
-              key={i}
+              key={index}
               className={`sidebar-item ${isActive ? "active" : ""}`}
               onClick={() => navigate(item.path)}
               title={collapsed ? item.name : ""}
             >
               <span className="icon">{item.icon}</span>
-              {!collapsed && <span>{item.name}</span>}
+              {!collapsed && <span className="label">{item.name}</span>}
             </button>
           );
         })}
       </nav>
 
-      {/* Profile Section */}
       <div className="sidebar-footer">
-        {!collapsed && (
-          <div className="profile-info">
-            <div className="avatar-container">
-              <img src="/src/assets/profile.png" alt="Profile" />
-              <span className="online-dot"></span>
-            </div>
-            <div>
-              <h4>Hi, Student 👋</h4>
-              <p>Member</p>
-            </div>
-          </div>
-        )}
-        <button className="logout-btn" onClick={() => navigate("/")}>
-          <LogOut size={18} /> {!collapsed && "Logout"}
+        <button className="logout-btn" onClick={() => navigate("/logout")}>
+          <LogOut size={20} />
+          {!collapsed && <span style={{marginLeft: '10px'}}>Logout</span>}
         </button>
       </div>
-    </aside>
+    </div>
   );
 }

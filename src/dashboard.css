@@ -325,6 +325,30 @@
   box-shadow: 0 0 10px rgba(106, 106, 255, 0.3);
 }
 
+/* Enhanced Topbar Styles */
+.user-welcome {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.team-name-display {
+  font-size: 0.85rem;
+  color: #b8b8cc;
+  margin: 0;
+}
+
+.member-role {
+  color: #81C784;
+  font-style: italic;
+}
+
+.topbar-username {
+  margin: 0;
+  font-size: 1.25rem;
+  color: #fff;
+}
+
 /* ===========================================================
  📄 MAIN CONTENT AREA - UNCHANGED
 ----------------------------------------------------------- */
@@ -532,4 +556,16 @@
   color: #fff;
   border: 1px solid rgba(255, 255, 255, 0.2);
   margin: 1rem 0;
+}
+
+/* Role badge in sidebar */
+.role-badge-small {
+  background: linear-gradient(135deg, #6a6aff, #8a7aff);
+  color: #fff;
+  padding: 0.2rem 0.5rem;
+  border-radius: 8px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  margin-top: 0.25rem;
+  display: inline-block;
 }

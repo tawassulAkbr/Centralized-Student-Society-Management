@@ -1,26 +1,10 @@
 import React from "react";
 import { motion } from "framer-motion";
-import Sidebar from "../components/HeadSidebar";
+import Sidebar from "../components/Sidebar"; // 👈 UPDATED IMPORT
 import Topbar from "../components/Topbar";
 import "../styles/TeamDetails.css";
 
-/**
- * 🧭 TEAM DETAILS PAGE
- * ------------------------------------------------------------
- * Shows the structure and members of a specific society team.
- * Layout:
- *   - Head & Vice Head profile cards
- *   - Team members grid
- *   - Activity summary (future chart integration area)
- *
- * All built with:
- *   - Deep navy gradient
- *   - Glassmorphic elements
- *   - Framer Motion smooth animations
- */
-
 export default function TeamDetails() {
-  // 🧠 Mock team data (replace later with backend)
   const teamName = "Event Planning Team";
   const head = { name: "Saad Malik", role: "Team Head" };
   const viceHead = { name: "Hira Fatima", role: "Vice Head" };
@@ -30,75 +14,66 @@ export default function TeamDetails() {
   ];
 
   return (
-    <div className="teamdetails-wrapper">
+    <div className="dashboard-wrapper"> {/* 👈 UPDATED CLASS */}
       <Sidebar />
-      <div className="teamdetails-main">
+      <div className="dashboard-main"> {/* 👈 UPDATED CLASS */}
         <Topbar />
 
         <motion.div
-          className="teamdetails-content"
+          className="dashboard-content"
           initial={{ opacity: 0, y: 25 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7 }}
+          transition={{ duration: 0.8 }}
         >
-          {/* 🏷️ Page Header */}
-          <section className="teamdetails-header glassy">
+          {/* Header */}
+          <div className="team-details-header glass-card">
             <h2>{teamName}</h2>
-            <p>
-              Manage team hierarchy, assign roles, and oversee members’
-              performance and participation in <strong>SocioSphere</strong>.
-            </p>
-          </section>
+            <p>Structure & Members Overview</p>
+          </div>
 
-          {/* 👑 Leadership Cards */}
-          <div className="leaders-section">
+          {/* Leadership Section */}
+          <div className="leadership-section" style={{ display: 'flex', gap: '20px', margin: '20px 0' }}>
             <motion.div
-              className="leader-card glassy"
+              className="leader-card glass-card"
               whileHover={{ scale: 1.05 }}
-              transition={{ type: "spring", stiffness: 200 }}
+              style={{ flex: 1, textAlign: 'center' }}
             >
-              <img src="/src/assets/profile.png" alt="Head" />
+              <div style={{ width: '80px', height: '80px', background: '#444', borderRadius: '50%', margin: '0 auto 10px' }}></div>
               <h3>{head.name}</h3>
-              <p>{head.role}</p>
+              <p style={{ color: '#6a6aff' }}>{head.role}</p>
             </motion.div>
 
             <motion.div
-              className="leader-card glassy"
+              className="leader-card glass-card"
               whileHover={{ scale: 1.05 }}
-              transition={{ type: "spring", stiffness: 200 }}
+              style={{ flex: 1, textAlign: 'center' }}
             >
-              <img src="/src/assets/profile.png" alt="VC" />
+              <div style={{ width: '80px', height: '80px', background: '#444', borderRadius: '50%', margin: '0 auto 10px' }}></div>
               <h3>{viceHead.name}</h3>
-              <p>{viceHead.role}</p>
+              <p style={{ color: '#6a6aff' }}>{viceHead.role}</p>
             </motion.div>
           </div>
 
-          {/* 👥 Members Section */}
-          <section className="members-section glassy">
-            <div className="members-header">
+          {/* Members Section */}
+          <section className="members-section glass-card">
+            <div className="members-header" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '15px' }}>
               <h3>Team Members</h3>
-              <button className="add-member-btn">+ Add Member</button>
+              <button className="view-btn">+ Add Member</button>
             </div>
 
-            <div className="members-grid">
+            <div className="members-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(150px, 1fr))', gap: '15px' }}>
               {members.map((member, i) => (
                 <motion.div
                   key={i}
-                  className="member-card"
+                  className="member-card glass-card"
                   whileHover={{ scale: 1.03 }}
+                  style={{ textAlign: 'center', padding: '10px' }}
                 >
-                  <img src="/src/assets/profile.png" alt="Member" />
+                  <div style={{ width: '50px', height: '50px', background: '#555', borderRadius: '50%', margin: '0 auto 5px' }}></div>
                   <p>{member}</p>
-                  <button className="remove-btn">Remove</button>
                 </motion.div>
               ))}
             </div>
-          </section>
-
-          {/* 📊 Team Stats Placeholder (for later use) */}
-          <section className="team-activity glassy">
-            <h3>Team Activity Overview</h3>
-            <p>📈 Future chart or progress stats will appear here.</p>
           </section>
         </motion.div>
       </div>

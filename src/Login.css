@@ -8,10 +8,11 @@
   background-size: cover;
   background-position: center center;
   background-repeat: no-repeat;
+  background-attachment: fixed;
   font-family: "Poppins", sans-serif;
   margin: 0;
-  padding: 0;
-  overflow: hidden; /* hides horizontal scrollbars */
+  padding: 20px;
+  overflow-y: auto;
 }
 
 /* 🟩 Glassy Login Box */
@@ -26,18 +27,25 @@
   box-shadow: 0 0 25px rgba(12, 12, 12, 0.12);
   color: #fff;
   text-align: center;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: transform 0.3s ease;
+}
+
+.login-container:hover {
+  transform: translateY(-4px);
 }
 
 /* 🏷️ Title */
 .login-title {
-  font-size: 1.2rem;
+  font-size: 1.8rem;
   font-family: "Arial Black", "Arial", sans-serif;
   font-weight: bold;
-  margin-bottom: 1.2rem;
+  margin-bottom: 1.5rem;
   background: rgba(255, 255, 255, 0.25);
-  padding: 0.6rem;
-  border-radius: 10px;
+  padding: 0.8rem;
+  border-radius: 15px;
   color: #000;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
 }
 
 /* 🧾 Form Layout */
@@ -45,21 +53,34 @@
   display: flex;
   flex-direction: column;
   text-align: left;
+  gap: 12px;
 }
 
 .login-form label {
   font-weight: bold;
-  margin-top: 10px;
+  margin-top: 8px;
+  font-size: 0.95rem;
+  color: #f0f0f0;
 }
 
 .login-form input {
-  padding: 10px;
+  padding: 12px 14px;
   border: none;
-  border-radius: 6px;
-  margin-top: 5px;
-  background: rgba(255, 255, 255, 0.85);
+  border-radius: 8px;
+  margin-top: 6px;
+  background: rgba(255, 255, 255, 0.95);
   color: #000;
   width: 100%;
+  outline: none;
+  transition: all 0.2s ease;
+  font-size: 0.95rem;
+  box-sizing: border-box;
+}
+
+.login-form input:focus {
+  border: 2px solid #1e63b4;
+  background: #fff;
+  box-shadow: 0 0 10px rgba(30, 99, 180, 0.3);
 }
 
 /* 🔗 Forget Password Button */
@@ -76,11 +97,18 @@
   cursor: pointer;
   font-size: 0.9rem;
   font-weight: bold;
+  transition: all 0.2s ease;
 }
 
 .forget-btn:hover {
   color: #fff;
   text-decoration: underline;
+  transform: scale(1.05);
+}
+
+.forget-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
 }
 
 /* 🔵 Login Button */
@@ -89,22 +117,90 @@
   background: #1e63b4;
   color: white;
   border: none;
-  border-radius: 6px;
-  padding: 12px 0;
+  border-radius: 8px;
+  padding: 14px 0;
   cursor: pointer;
   font-weight: bold;
-  font-size: 1.1rem;
+  font-size: 1.05rem;
   width: 100%;
-  transition: all 0.2s ease-in-out;
+  transition: all 0.25s ease-in-out;
+  box-shadow: 0 4px 10px rgba(30, 99, 180, 0.4);
 }
 
-.login-btn:hover {
+.login-btn:hover:not(:disabled) {
   background: #15518e;
+  transform: scale(1.02);
+  box-shadow: 0 5px 15px rgba(21, 81, 142, 0.5);
 }
+
+.login-btn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+  transform: scale(0.98);
+}
+
+/* Google Login Button */
+.google-btn {
+  background: linear-gradient(135deg, #db4437, #c23321);
+  margin-top: 10px;
+}
+
+.google-btn:hover:not(:disabled) {
+  background: linear-gradient(135deg, #c23321, #a82818);
+  box-shadow: 0 5px 15px rgba(219, 68, 55, 0.4);
+}
+
+/* OR Divider */
+.or-divider {
+  margin: 1.5rem 0;
+  position: relative;
+  text-align: center;
+}
+
+.or-divider::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.or-divider span {
+  background: rgba(0, 0, 0, 0.45);
+  padding: 8px 20px;
+  border-radius: 20px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  position: relative;
+  z-index: 1;
+}
+
+/* Admin Login Info */
+.admin-info {
+  background: rgba(255, 215, 0, 0.15);
+  border: 1px solid rgba(255, 215, 0, 0.3);
+  border-radius: 12px;
+  padding: 12px 15px;
+  margin: 15px 0;
+  border-left: 4px solid #ffd700;
+}
+
+.admin-info p {
+  margin: 0;
+  font-size: 0.8rem;
+  color: #ffd700;
+  text-align: center;
+  line-height: 1.4;
+}
+
 
 /* 🔴 Sign Up Section */
 .signup-text {
-  margin-top: 1.2rem;
+  margin-top: 1.5rem;
   font-size: 0.9rem;
   text-align: center;
   color: #fff;
@@ -114,16 +210,25 @@
   background: #d62828; /* Red */
   color: white;
   border: none;
-  border-radius: 6px;
-  padding: 8px 18px;
+  border-radius: 8px;
+  padding: 10px 20px;
   cursor: pointer;
   margin-left: 8px;
   font-weight: bold;
-  transition: background 0.2s;
+  transition: all 0.25s ease-in-out;
+  box-shadow: 0 3px 10px rgba(214, 40, 40, 0.4);
 }
 
-.signup-btn:hover {
+.signup-btn:hover:not(:disabled) {
   background: #a81818;
+  transform: scale(1.05);
+  box-shadow: 0 4px 12px rgba(168, 24, 24, 0.5);
+}
+
+.signup-btn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+  transform: scale(0.98);
 }
 
 /* 📱 Responsive (Mobile & Tablets) */
@@ -135,13 +240,83 @@
   }
 
   .login-title {
-    font-size: 1rem;
+    font-size: 1.5rem;
+    padding: 0.6rem;
   }
 
   .login-btn {
     font-size: 1rem;
-    padding: 10px 0;
+    padding: 12px 0;
   }
+
+  .signup-btn {
+    padding: 8px 16px;
+    margin-left: 6px;
+  }
+
+  .admin-info p {
+    font-size: 0.75rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .login-container {
+    padding: 1.2rem;
+    max-height: 90vh;
+    overflow-y: auto;
+  }
+
+  .login-title {
+    font-size: 1.3rem;
+  }
+
+  .login-form {
+    gap: 10px;
+  }
+
+  .login-form input {
+    padding: 10px 12px;
+  }
+}
+
+/* ✨ Loading Animation */
+@keyframes pulse {
+  0% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+.login-btn.loading {
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+/* 🔄 Smooth transitions for all interactive elements */
+.login-form input,
+.login-btn,
+.signup-btn,
+.forget-btn {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* 🎯 Focus styles for accessibility */
+.login-form input:focus-visible,
+.login-btn:focus-visible,
+.signup-btn:focus-visible,
+.forget-btn:focus-visible {
+  outline: 2px solid #1e63b4;
+  outline-offset: 2px;
+}
+
+/* 📝 Placeholder styling */
+.login-form input::placeholder {
+  color: #666;
+  opacity: 0.7;
 }
 
 /* 🧭 Root Layout Reset (put this in App.css or index.css) */
@@ -159,4 +334,23 @@ body {
   width: 100%;
   margin: 0;
   padding: 0;
+}
+
+/* Custom scrollbar for login container */
+.login-container::-webkit-scrollbar {
+  width: 6px;
+}
+
+.login-container::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 3px;
+}
+
+.login-container::-webkit-scrollbar-thumb {
+  background: #1e63b4;
+  border-radius: 3px;
+}
+
+.login-container::-webkit-scrollbar-thumb:hover {
+  background: #15518e;
 }

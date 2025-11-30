@@ -1,0 +1,534 @@
+import React, { useState, useEffect } from "react";
+import { useParams, useNavigate } from "react-router-dom";
+import { motion, AnimatePresence } from "framer-motion";
+import Sidebar from "../components/Sidebar";
+import Topbar from "../components/Topbar";
+import "../styles/SocietyDetails.css";
+
+import {
+  X,
+  Users,
+  User2,
+  Shield,
+  Target,
+  LayoutGrid,
+  Calendar,
+  Award,
+  Image as ImageIcon,
+  Video,
+  FileText,
+  Share2,
+  Bookmark,
+  ExternalLink,
+  ChevronDown,
+  ChevronUp,
+  Mail,
+  Instagram,
+  Globe
+} from "lucide-react";
+
+export default function SocietyDetails() {
+  const navigate = useNavigate();
+  const { id } = useParams();
+  const [joinStatus, setJoinStatus] = useState("not-joined");
+  const [isTeamsExpanded, setIsTeamsExpanded] = useState(false);
+  const [activeTab, setActiveTab] = useState("overview");
+  const [isBookmarked, setIsBookmarked] = useState(false);
+  const [showShareModal, setShowShareModal] = useState(false);
+
+  // 🔹 Enhanced society data with more details
+  const society = {
+    name: "FAST Dramatics Society",
+    bannerUrl: "",
+    logo: "🎭",
+    foundedYear: "2012",
+    category: "Cultural & Arts",
+    campus: "FAST NUCES Islamabad",
+    motto: "Bringing stories to life on stage.",
+    president: "Ali Raza",
+    vicePresident: "Ahmed Khan",
+    mentor: "Dr. Sana Malik",
+    totalMembers: 85,
+    totalTeams: 4,
+    activeProjects: 3,
+    upcomingEvents: 2,
+    socialLinks: {
+      instagram: "@fastdramatics",
+      website: "fast-drama.edu.pk",
+      email: "drama@fast.edu.pk"
+    },
+    achievements: [
+      "Best Drama Society 2023",
+      "Inter-University Champions 2022",
+      "Best Original Script 2021"
+    ],
+    gallery: [
+      { type: "image", title: "Annual Play 2023" },
+      { type: "video", title: "Behind the Scenes" },
+      { type: "image", title: "Workshop Session" }
+    ]
+  };
+
+  const teams = [
+    { 
+      name: "Production Team", 
+      head: "Hammad", 
+      viceHead: "Fatima", 
+      members: 15,
+      description: "Handles stage setup, lighting, and technical production",
+      color: "#FF6B6B"
+    },
+    { 
+      name: "Direction & Script", 
+      head: "Sara", 
+      viceHead: "Usman", 
+      members: 12,
+      description: "Responsible for script writing and play direction",
+      color: "#4ECDC4"
+    },
+    { 
+      name: "Media & Promotions", 
+      head: "Zain", 
+      viceHead: "Iqra", 
+      members: 18,
+      description: "Manages social media, photography, and event promotion",
+      color: "#45B7D1"
+    },
+    { 
+      name: "Logistics & Finance", 
+      head: "Bilal", 
+      viceHead: "Ayesha", 
+      members: 10,
+      description: "Handles budget, sponsorships, and event logistics",
+      color: "#96CEB4"
+    },
+  ];
+
+  // 🔹 Mock join function
+  const handleJoinSociety = () => {
+    setJoinStatus("pending");
+    // Simulate API call
+    setTimeout(() => {
+      setJoinStatus("joined");
+    }, 2000);
+  };
+
+  const handleCancelRequest = () => {
+    setJoinStatus("not-joined");
+  };
+
+  const toggleBookmark = () => {
+    setIsBookmarked(!isBookmarked);
+  };
+
+  const handleShare = () => {
+    setShowShareModal(true);
+    // In real app, this would use Web Share API or copy to clipboard
+  };
+
+  const renderJoinPanel = () => {
+    if (joinStatus === "pending") {
+      return (
+        <motion.div 
+          className="join-panel pending"
+          initial={{ scale: 0.8 }}
+          animate={{ scale: 1 }}
+        >
+          <div className="loading-spinner"></div>
+          <p>⏳ Your request is pending approval</p>
+          <button className="cancel-btn" onClick={handleCancelRequest}>
+            Cancel Request
+          </button>
+        </motion.div>
+      );
+    }
+
+    if (joinStatus === "joined") {
+      return (
+        <motion.div 
+          className="join-panel joined"
+          initial={{ y: 20 }}
+          animate={{ y: 0 }}
+        >
+          <div className="success-badge">✅</div>
+          <p>🎉 You are a member of this society!</p>
+          <button className="chat-btn">Open Society Chat</button>
+        </motion.div>
+      );
+    }
+
+    return (
+      <motion.div 
+        className="join-panel"
+        whileHover={{ scale: 1.02 }}
+        whileTap={{ scale: 0.98 }}
+      >
+        <button className="join-btn pulse-glow" onClick={handleJoinSociety}>
+          Join Society
+        </button>
+        <p className="join-hint">Connect with like-minded students</p>
+      </motion.div>
+    );
+  };
+
+  const renderTabContent = () => {
+    switch (activeTab) {
+      case "overview":
+        return (
+          <div className="tab-content">
+            <div className="society-section">
+              <div className="society-section-header">
+                <h2><Target size={20} /> About the Society</h2>
+              </div>
+              <div className="society-description">
+                <p>
+                  FAST Dramatics Society provides a comprehensive platform for students 
+                  passionate about acting, writing, direction, and stage production. 
+                  We nurture creativity and build confidence through performing arts.
+                </p>
+                <div className="achievements-grid">
+                  <h4>🏆 Recent Achievements</h4>
+                  {society.achievements.map((achievement, index) => (
+                    <motion.div 
+                      key={index} 
+                      className="achievement-item"
+                      whileHover={{ x: 5 }}
+                    >
+                      {achievement}
+                    </motion.div>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            <div className="society-section">
+              <div className="society-section-header">
+                <h2><Calendar size={20} /> Upcoming Events</h2>
+              </div>
+              <div className="events-preview">
+                <div className="event-card">
+                  <div className="event-date">
+                    <span className="day">15</span>
+                    <span className="month">MAR</span>
+                  </div>
+                  <div className="event-info">
+                    <h4>Spring Theater Festival</h4>
+                    <p>Auditorium • 6:00 PM</p>
+                  </div>
+                </div>
+                <button className="view-all-events">View All Events →</button>
+              </div>
+            </div>
+          </div>
+        );
+
+      case "teams":
+        return (
+          <div className="tab-content">
+            <div className="teams-section">
+              <div className="section-header-with-action">
+                <h2>Team Structure</h2>
+                <button 
+                  className="expand-teams-btn"
+                  onClick={() => setIsTeamsExpanded(!isTeamsExpanded)}
+                >
+                  {isTeamsExpanded ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
+                  {isTeamsExpanded ? "Collapse" : "Expand All"}
+                </button>
+              </div>
+              
+              <div className="teams-grid-enhanced">
+                {teams.map((team, idx) => (
+                  <motion.div 
+                    key={idx} 
+                    className="team-card-enhanced"
+                    style={{ borderLeftColor: team.color }}
+                    whileHover={{ y: -5 }}
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: idx * 0.1 }}
+                  >
+                    <div className="team-header">
+                      <h3>{team.name}</h3>
+                      <span className="member-count">{team.members} members</span>
+                    </div>
+                    <p className="team-description">{team.description}</p>
+                    <div className="team-leadership">
+                      <div className="leader">
+                        <span className="role">Head</span>
+                        <span className="name">{team.head}</span>
+                      </div>
+                      <div className="leader">
+                        <span className="role">Vice Head</span>
+                        <span className="name">{team.viceHead}</span>
+                      </div>
+                    </div>
+                    {isTeamsExpanded && (
+                      <motion.div 
+                        className="team-actions"
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                      >
+                        <button className="team-join-btn">Express Interest</button>
+                        <button className="team-info-btn">Learn More</button>
+                      </motion.div>
+                    )}
+                  </motion.div>
+                ))}
+              </div>
+            </div>
+          </div>
+        );
+
+      case "gallery":
+        return (
+          <div className="tab-content">
+            <div className="gallery-grid">
+              {society.gallery.map((item, index) => (
+                <motion.div 
+                  key={index} 
+                  className="gallery-item"
+                  whileHover={{ scale: 1.05 }}
+                  initial={{ opacity: 0, scale: 0.8 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  transition={{ delay: index * 0.1 }}
+                >
+                  <div className="gallery-thumbnail">
+                    {item.type === "image" ? <ImageIcon size={32} /> : <Video size={32} />}
+                  </div>
+                  <p>{item.title}</p>
+                </motion.div>
+              ))}
+            </div>
+          </div>
+        );
+
+      default:
+        return null;
+    }
+  };
+
+  return (
+    <div className="society-page-wrapper">
+      <Sidebar />
+
+      <div className="society-main">
+        <Topbar />
+
+        <motion.div
+          className="society-content"
+          initial={{ opacity: 0, y: 18 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}
+        >
+
+          {/* 🔹 Enhanced Header with Actions */}
+          <div className="society-header-actions">
+            <button
+              className="close-btn enhanced"
+              onClick={() => navigate(-1)}
+              title="Go Back"
+            >
+              <X size={20} />
+            </button>
+            
+            <div className="action-buttons">
+              <motion.button 
+                className={`bookmark-btn ${isBookmarked ? 'bookmarked' : ''}`}
+                onClick={toggleBookmark}
+                whileHover={{ scale: 1.1 }}
+                whileTap={{ scale: 0.9 }}
+              >
+                <Bookmark size={18} fill={isBookmarked ? "currentColor" : "none"} />
+              </motion.button>
+              
+              <motion.button 
+                className="share-btn"
+                onClick={handleShare}
+                whileHover={{ scale: 1.1 }}
+                whileTap={{ scale: 0.9 }}
+              >
+                <Share2 size={18} />
+              </motion.button>
+            </div>
+          </div>
+
+          {/* 🔹 Enhanced Banner with Logo */}
+          <section className="society-hero enhanced">
+            <div className="society-banner-enhanced">
+              <div className="banner-overlay"></div>
+              <div className="society-logo">{society.logo}</div>
+            </div>
+
+            <div className="society-hero-text enhanced">
+              <div className="title-section">
+                <h1>{society.name}</h1>
+                <div className="society-badges">
+                  <span className="category-badge">{society.category}</span>
+                  <span className="campus-badge">{society.campus}</span>
+                </div>
+              </div>
+              
+              <p className="society-motto">"{society.motto}"</p>
+
+              <div className="society-meta-row enhanced">
+                <span>🏛️ Founded {society.foundedYear}</span>
+                <span>👥 {society.totalMembers} Members</span>
+                <span>🚀 {society.activeProjects} Active Projects</span>
+              </div>
+
+              {/* Social Links */}
+              <div className="social-links">
+                <a href="#" className="social-link">
+                  <Instagram size={16} />
+                </a>
+                <a href="#" className="social-link">
+                  <Globe size={16} />
+                </a>
+                <a href="#" className="social-link">
+                  <Mail size={16} />
+                </a>
+              </div>
+            </div>
+          </section>
+
+          {/* 🔹 Join / Pending / Joined */}
+          {renderJoinPanel()}
+
+          {/* 🔹 Navigation Tabs */}
+          <div className="society-tabs">
+            {["overview", "teams", "gallery"].map(tab => (
+              <button
+                key={tab}
+                className={`tab-btn ${activeTab === tab ? 'active' : ''}`}
+                onClick={() => setActiveTab(tab)}
+              >
+                {tab.charAt(0).toUpperCase() + tab.slice(1)}
+              </button>
+            ))}
+          </div>
+
+          {/* 🔹 Leadership + Stats Side by Side */}
+          <section className="society-section society-leadership enhanced">
+            <div className="society-section-block">
+              <h2><User2 size={20} /> Leadership</h2>
+              <div className="leadership-grid enhanced">
+                <motion.div 
+                  className="leader-item enhanced"
+                  whileHover={{ scale: 1.05 }}
+                >
+                  <div className="leader-avatar">👑</div>
+                  <div className="leader-info">
+                    <span className="label">President</span>
+                    <span className="value">{society.president}</span>
+                  </div>
+                </motion.div>
+                <motion.div 
+                  className="leader-item enhanced"
+                  whileHover={{ scale: 1.05 }}
+                >
+                  <div className="leader-avatar">🎯</div>
+                  <div className="leader-info">
+                    <span className="label">Vice President</span>
+                    <span className="value">{society.vicePresident}</span>
+                  </div>
+                </motion.div>
+                <motion.div 
+                  className="leader-item enhanced"
+                  whileHover={{ scale: 1.05 }}
+                >
+                  <div className="leader-avatar">📚</div>
+                  <div className="leader-info">
+                    <span className="label">Faculty Mentor</span>
+                    <span className="value">{society.mentor}</span>
+                  </div>
+                </motion.div>
+              </div>
+            </div>
+
+            <div className="society-section-block society-stats enhanced">
+              <h2><Shield size={20} /> Society Stats</h2>
+              <div className="stats-grid enhanced">
+                {[
+                  { label: "Members", value: society.totalMembers, icon: "👥" },
+                  { label: "Teams", value: society.totalTeams, icon: "🔧" },
+                  { label: "Projects", value: society.activeProjects, icon: "🚀" },
+                  { label: "Events", value: society.upcomingEvents, icon: "📅" }
+                ].map((stat, index) => (
+                  <motion.div 
+                    key={stat.label}
+                    className="stat-item enhanced"
+                    whileHover={{ scale: 1.1 }}
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: index * 0.1 }}
+                  >
+                    <span className="stat-icon">{stat.icon}</span>
+                    <span className="stat-value">{stat.value}</span>
+                    <span className="stat-label">{stat.label}</span>
+                  </motion.div>
+                ))}
+              </div>
+            </div>
+          </section>
+
+          {/* 🔹 Dynamic Tab Content */}
+          {renderTabContent()}
+
+          {/* 🔹 Enhanced Footer */}
+          <motion.footer 
+            className="society-footer enhanced"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 0.5 }}
+          >
+            <div className="footer-content">
+              <p className="sociosphere-tag">SocioSphere</p>
+              <p className="footer-quote">"Where passion meets community"</p>
+              <div className="footer-links">
+                <a href="#">Report Issue</a>
+                <a href="#">Suggest Edit</a>
+                <a href="#">Contact Support</a>
+              </div>
+            </div>
+          </motion.footer>
+
+        </motion.div>
+      </div>
+
+      {/* Share Modal */}
+      <AnimatePresence>
+        {showShareModal && (
+          <motion.div 
+            className="modal-overlay"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setShowShareModal(false)}
+          >
+            <motion.div 
+              className="share-modal"
+              initial={{ scale: 0.8, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ scale: 0.8, opacity: 0 }}
+              onClick={(e) => e.stopPropagation()}
+            >
+              <h3>Share Society</h3>
+              <div className="share-options">
+                <button className="share-option">Copy Link</button>
+                <button className="share-option">Share on Social</button>
+                <button className="share-option">Send Message</button>
+              </div>
+              <button 
+                className="close-modal"
+                onClick={() => setShowShareModal(false)}
+              >
+                Close
+              </button>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
+  );
+}

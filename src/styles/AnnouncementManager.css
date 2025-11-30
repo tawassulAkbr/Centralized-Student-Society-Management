@@ -30,7 +30,6 @@
   background: rgba(255, 255, 255, 0.06);
   border-radius: 14px;
   border: 1px solid rgba(255, 255, 255, 0.15);
-  /* backdrop-filter: blur(12px); */
   box-shadow: 0 6px 25px rgba(0, 0, 0, 0.3);
 }
 
@@ -49,6 +48,17 @@
 }
 .announcement-header p {
   color: #bbb;
+}
+
+/* User Role Badge */
+.user-role-badge {
+  background: rgba(106, 106, 255, 0.2);
+  border: 1px solid rgba(106, 106, 255, 0.4);
+  border-radius: 20px;
+  padding: 8px 16px;
+  margin-top: 10px;
+  display: inline-block;
+  font-size: 0.9rem;
 }
 
 /* Form */
@@ -92,6 +102,21 @@
   box-shadow: 0 0 8px rgba(106, 106, 255, 0.4);
 }
 
+/* Announcement Info Box */
+.announcement-info {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 10px;
+  padding: 12px 16px;
+  margin: 1rem 0;
+  border-left: 4px solid #6a6aff;
+}
+
+.announcement-info p {
+  margin: 5px 0;
+  font-size: 0.9rem;
+  color: #ccc;
+}
+
 /* Button */
 .post-btn {
   display: block;
@@ -130,36 +155,113 @@
   color: #bcbcff;
   margin-bottom: 1rem;
 }
-.announcement-list ul {
-  list-style: none;
-  padding: 0;
+
+/* Announcements Grid */
+.announcements-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
 }
-.announcement-list li {
+
+.announcement-item {
   background: rgba(255, 255, 255, 0.05);
   border: 1px solid rgba(255, 255, 255, 0.15);
   border-radius: 12px;
-  padding: 1rem;
-  margin-bottom: 1rem;
+  padding: 1.5rem;
   transition: all 0.25s ease;
+  position: relative;
 }
-.announcement-list li:hover {
+
+.announcement-item:hover {
   transform: translateY(-3px);
   box-shadow: 0 0 15px rgba(106, 106, 255, 0.25);
 }
-.announcement-list h4 {
-  color: #fff;
-  margin-bottom: 0.3rem;
-}
-.announcement-list p {
-  color: #ccc;
-  font-size: 0.95rem;
-  margin-bottom: 0.5rem;
-}
-.meta {
+
+.announcement-header-info {
   display: flex;
   justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 1rem;
+}
+
+.announcement-header-info h4 {
+  color: #fff;
+  margin: 0;
+  flex: 1;
+  margin-right: 1rem;
+}
+
+/* Delete Button */
+.delete-btn {
+  background: rgba(255, 77, 77, 0.2);
+  border: 1px solid rgba(255, 77, 77, 0.4);
+  color: #ff6b6b;
+  border-radius: 6px;
+  padding: 6px 10px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 0.9rem;
+}
+
+.delete-btn:hover {
+  background: rgba(255, 77, 77, 0.3);
+  transform: scale(1.1);
+}
+
+.announcement-message {
+  color: #ccc;
+  font-size: 0.95rem;
+  margin-bottom: 1rem;
+  line-height: 1.5;
+}
+
+.announcement-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
   color: #aaa;
   font-size: 0.85rem;
+}
+
+.author-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.role-badge {
+  padding: 3px 8px;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.role-badge.admin {
+  background: rgba(255, 193, 7, 0.2);
+  color: #ffc107;
+  border: 1px solid rgba(255, 193, 7, 0.4);
+}
+
+.role-badge.society_head {
+  background: rgba(76, 175, 80, 0.2);
+  color: #4CAF50;
+  border: 1px solid rgba(76, 175, 80, 0.4);
+}
+
+/* No Permission Section */
+.no-permission {
+  text-align: center;
+  padding: 3rem 2rem;
+}
+
+.no-permission h3 {
+  color: #ff6b6b;
+  margin-bottom: 1rem;
+}
+
+.no-permission p {
+  color: #ccc;
+  margin-bottom: 0.5rem;
 }
 
 /* Responsive */
@@ -169,5 +271,38 @@
   }
   .announcement-form {
     padding: 1.2rem;
+  }
+  
+  .announcement-header-info {
+    flex-direction: column;
+    gap: 10px;
+  }
+  
+  .announcement-header-info h4 {
+    margin-right: 0;
+  }
+  
+  .announcement-meta {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+}
+
+@media (max-width: 480px) {
+  .announcement-content {
+    padding: 1rem;
+  }
+  
+  .announcement-form {
+    padding: 1rem;
+  }
+  
+  .announcement-list {
+    padding: 1rem;
+  }
+  
+  .announcement-item {
+    padding: 1rem;
   }
 }

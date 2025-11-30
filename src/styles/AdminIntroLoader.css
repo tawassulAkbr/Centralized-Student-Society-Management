@@ -1,5 +1,5 @@
 /* ============================================================
-   💠 SOCIOSPHERE ADMIN INTRO LOADER  (complete)
+   💠 SOCIOSPHERE ADMIN INTRO LOADER
 ============================================================ */
 
 .intro-loader {
@@ -24,6 +24,7 @@
   animation: gradientMove 12s ease infinite;
   z-index: 1;
 }
+
 @keyframes gradientMove {
   0% { background-position: 0% 50%; }
   50% { background-position: 100% 50%; }
@@ -42,6 +43,7 @@
   z-index: 3;
   animation: pulse 2.5s ease-in-out infinite;
 }
+
 @keyframes pulse {
   0%, 100% { text-shadow: 0 0 20px rgba(106, 106, 255, 0.3); }
   50% { text-shadow: 0 0 40px rgba(106, 106, 255, 0.8); }
@@ -54,11 +56,13 @@
   border-radius: 50%;
   z-index: 2;
 }
+
 .intro-circle.outer {
   width: 280px;
   height: 280px;
   box-shadow: 0 0 40px rgba(106, 106, 255, 0.2);
 }
+
 .intro-circle.inner {
   width: 160px;
   height: 160px;
@@ -75,98 +79,125 @@
   opacity: 0.9;
   animation: fadeIn 2s ease forwards 2s;
 }
+
 @keyframes fadeIn {
   from { opacity: 0; transform: translateY(10px); }
   to { opacity: 1; transform: translateY(0); }
 }
 
-/* ----------------------------------------------------------
-   Password-gate card
----------------------------------------------------------- */
+/* 🔐 Security Gate Styles */
 .gate-box {
-  position: relative;
-  z-index: 10;
-  background: rgba(0, 0, 0, 0.6);
-  /* backdrop-filter: blur(10px); */
-  padding: 2rem 3rem;
-  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(15px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 20px;
+  padding: 2.5rem;
   text-align: center;
-  color: #fff;
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-  min-width: 300px;
+  max-width: 400px;
+  width: 90%;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  z-index: 10;
 }
+
 .gate-box h2 {
-  margin: 0 0 0.5rem;
+  background: linear-gradient(90deg, #8a7aff, #6a6aff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 1rem;
+  font-size: 1.5rem;
   font-weight: 600;
 }
+
+.role-info {
+  color: #bcbcff;
+  font-size: 0.9rem;
+  margin-bottom: 0.5rem;
+}
+
+.instruction {
+  color: #ddd;
+  margin-bottom: 1.5rem;
+  font-size: 0.95rem;
+}
+
 .gate-box input {
-  padding: 0.75rem 1rem;
-  border: none;
-  border-radius: 8px;
+  width: 100%;
+  padding: 12px 16px;
+  border: 2px solid rgba(106, 106, 255, 0.3);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.1);
+  color: white;
   font-size: 1rem;
-  text-align: center;
+  margin-bottom: 1.5rem;
+  transition: all 0.3s ease;
 }
-.gate-box button {
-  padding: 0.75rem;
+
+.gate-box input:focus {
+  outline: none;
+  border-color: #6a6aff;
+  background: rgba(255, 255, 255, 0.15);
+  box-shadow: 0 0 15px rgba(106, 106, 255, 0.3);
+}
+
+.gate-box input::placeholder {
+  color: #aaa;
+}
+
+.submit-btn {
+  background: linear-gradient(135deg, #6a6aff, #8a7aff);
+  color: white;
   border: none;
-  border-radius: 8px;
-  background: #6366f1;
-  color: #fff;
+  padding: 12px 30px;
+  border-radius: 10px;
   font-size: 1rem;
+  font-weight: 600;
   cursor: pointer;
-  transition: background 0.3s;
+  transition: all 0.3s ease;
+  width: 100%;
+  margin-bottom: 1rem;
 }
-.gate-box button:hover {
-  background: #4f46e5;
+
+.submit-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(106, 106, 255, 0.4);
 }
-.gate-box .error {
-  color: #f87171;
-  margin: 0;
+
+.submit-btn:active {
+  transform: translateY(0);
+}
+
+.error {
+  color: #ff6b6b;
+  background: rgba(255, 107, 107, 0.1);
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 107, 107, 0.3);
+  margin: 1rem 0;
   font-size: 0.9rem;
 }
 
-/* ----------------------------------------------------------
-   Dynamic dashboard (after password or 4-s timer)
----------------------------------------------------------- */
-.dash-content {
-  position: relative;
-  z-index: 10;
+.attempts-info {
+  color: #aaa;
+  font-size: 0.8rem;
+  margin-top: 1rem;
+}
+
+.success-box {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(15px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 20px;
+  padding: 2rem;
   text-align: center;
-  color: #fff;
-  padding: 3rem;
+  max-width: 300px;
+  width: 90%;
 }
-.dash-content h1 {
-  font-size: 2.2rem;
-  margin-bottom: 2rem;
-  letter-spacing: 1px;
+
+.success-box h2 {
+  color: #4CAF50;
+  margin-bottom: 1rem;
 }
-.stats-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 1.5rem;
-  max-width: 800px;
-  margin: 0 auto;
-}
-.stat-card {
-  background: rgba(0, 0, 0, 0.5);
-  /* backdrop-filter: blur(10px); */
-  border-radius: 12px;
-  padding: 2rem 1.5rem;
-  transition: transform 0.3s ease;
-}
-.stat-card:hover {
-  transform: translateY(-5px);
-}
-.stat-card h2 {
-  font-size: 2.5rem;
-  margin: 0 0 0.25rem;
-  color: #fff;
-}
-.stat-card p {
-  margin: 0;
-  opacity: 0.8;
-  font-size: 1rem;
-  letter-spacing: 0.5px;
+
+.success-box p {
+  color: #ddd;
 }

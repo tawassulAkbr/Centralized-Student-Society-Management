@@ -2,42 +2,49 @@ import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import { AnimatePresence } from "framer-motion";
 
 // Splash / Intro
-import IntroLoader from "./pages/IntroLoader";
+import IntroLoader from "./pages/IntroLoader.jsx";
+import AdminIntroLoader from "./pages/AdminIntroLoader.jsx"; 
 
 // Auth
 import './App.css'
-import Login from "./Login";
-import Signup from "./Signup";
-import ForgotPassword from "./ForgotPassword";
-import ResetPassword from "./ResetPassword";
-import AdminIntroLoader from "./pages/AdminIntroLoader";
+import Login from "./Login.jsx"; 
+import Signup from "./Signup.jsx";
+import ForgotPassword from "./ForgotPassword.jsx";
+import ResetPassword from "./ResetPassword.jsx";
 
 // Student Pages
-import StudentDashboard from "./pages/StudentDashboard";
-import Events from "./pages/Events";
-import Announcements from "./pages/Announcements";
-import MySocieties from "./pages/MySocieties";
-import Settings from "./pages/Settings";
-import CommunitiesPage from "./pages/CommunitiesPage";
+import StudentDashboard from "./pages/StudentDashboard.jsx";
+import Events from "./pages/Events.jsx"; 
+import Announcements from "./pages/Announcements.jsx";
+import MySocieties from "./pages/MySocieties.jsx";
+import Settings from "./pages/Settings.jsx";
+import CommunitiesPage from "./pages/CommunitiesPage.jsx";
 
 // President / Head Pages
-import TeamAnalytics from "./pages/TeamAnalytics";
-import Teams from "./pages/Teams";
-import TeamDetails from "./pages/TeamDetails";
-import TeamManagement from "./pages/TeamManagement";
-import EventManager from "./pages/EventManager";
-import AnnouncementManager from "./pages/AnnouncementManager";
-import Reports from "./pages/Reports";
+import TeamAnalytics from "./pages/TeamAnalytics.jsx";
+import AdminDashboard from "./pages/AdminDashboard.jsx"; 
+import DynamicDashboard from "./pages/DynamicDashboard.jsx";
+import EventManager from "./pages/EventManager.jsx";
+import AnnouncementManager from "./pages/AnnouncementManager.jsx";
+import Reports from "./pages/Reports.jsx"; // 📊 Existing Analytics Page
+import AdminFeedback from "./pages/AdminFeedback.jsx"; // 🛡️ NEW: Admin Reports Page
+import SocietyFeedback from "./pages/SocietyFeedback.jsx"; // 💬 NEW: Head Feedback Page
+import EventProposal from "./pages/EventProposal.jsx"; 
+import EventAttendees from "./pages/EventAttendees.jsx";
+import TeamChat from "./pages/TeamChat.jsx";
+
+// Team Management Pages
+import TeamManagement from "./pages/TeamManagement.jsx"; 
+import TeamDetails from "./pages/TeamDetails.jsx";       
 
 // Public Page
-import LandingPage from "./pages/LandingPage";
+import LandingPage from "./pages/LandingPage.jsx";
+import SocietyNotifications from './pages/SocietyNotifications.jsx';
 
-// NEW – centralized logout
-import Logout from "./components/Logout";
-
-// Protected Route & Auth Context
+// Components
+import Logout from "./components/Logout.jsx"; 
 import { AuthProvider } from "./components/authContext.jsx";
-import ProtectedRoute from "./components/protectedRoute";
+import ProtectedRoute from "./components/ProtectedRoute.jsx"; 
 
 function App() {
   return (
@@ -45,61 +52,53 @@ function App() {
       <AuthProvider>
         <AnimatePresence mode="wait">
           <Routes>
-            {/* Splash / Intro */}
+            {/* --- PUBLIC ROUTES --- */}
             <Route path="/" element={<IntroLoader />} />
             <Route path="/admin-intro" element={<AdminIntroLoader />} />
+            <Route path="/home" element={<LandingPage />} />
 
-            {/* Auth */}
+            {/* --- AUTH ROUTES --- */}
             <Route path="/login" element={<Login />} />
             <Route path="/signup" element={<Signup />} />
             <Route path="/forgot-password" element={<ForgotPassword />} />
             <Route path="/reset-password" element={<ResetPassword />} />
-
-            {/* 🔒 Global logout route */}
             <Route path="/logout" element={<Logout />} />
 
-            {/* Student Area (Protected) */}
-            <Route
-              path="/student-dashboard"
-              element={
-                <ProtectedRoute>
-                  <StudentDashboard />
-                </ProtectedRoute>
-              }
-            />
-            <Route path="/events" element={<Events />} />
+            {/* --- STUDENT AREA (Protected) --- */}
+            <Route path="/student-dashboard" element={<ProtectedRoute><StudentDashboard /></ProtectedRoute>} />
+            <Route path="/events" element={<Events />} /> 
             <Route path="/announcements" element={<Announcements />} />
             <Route path="/my-societies" element={<MySocieties />} />
             <Route path="/communities" element={<CommunitiesPage />} />
             <Route path="/settings" element={<Settings />} />
 
-            {/* President / Head Area */}
-            <Route
-              path="/admin-dashboard"
-              element={
-                <ProtectedRoute>
-                  <TeamAnalytics />
-                </ProtectedRoute>
-              }
-            />
-            <Route
-              path="/team-analytics"
-              element={
-                <ProtectedRoute>
-                  <TeamAnalytics />
-                </ProtectedRoute>
-              }
-            />
-            <Route path="/teams" element={<Teams />} />
-            <Route path="/teams/:teamId" element={<TeamDetails />} />
-            <Route path="/team-details" element={<TeamDetails />} />
-            <Route path="/team-management" element={<TeamManagement />} />
+            {/* --- SOCIETY HEAD / PRESIDENT AREA (Protected) --- */}
+            <Route path="/dashboard" element={<ProtectedRoute><DynamicDashboard /></ProtectedRoute>} />
+            <Route path="/team-analytics" element={<ProtectedRoute><TeamAnalytics /></ProtectedRoute>} />
+            <Route path="/event-attendees" element={<ProtectedRoute><EventAttendees /></ProtectedRoute>} />
+            <Route path="/team-chat" element={<ProtectedRoute><TeamChat /></ProtectedRoute>} />
+            
+            {/* 💬 NEW: Head Feedback Page */}
+            <Route path="/society-feedback" element={<ProtectedRoute><SocietyFeedback /></ProtectedRoute>} />
+            
+            {/* ROUTE FOR EVENT PROPOSAL SUBMISSION */}
+            <Route path="/event-proposal" element={<ProtectedRoute><EventProposal /></ProtectedRoute>} />
+            
+            <Route path="/team-management" element={<ProtectedRoute><TeamManagement /></ProtectedRoute>} />
+            <Route path="/team-details" element={<ProtectedRoute><TeamDetails /></ProtectedRoute>} />
+            <Route path="/society-notifications" element={<ProtectedRoute><SocietyNotifications /></ProtectedRoute>} />
+            
+            {/* --- ADMIN AREA (Protected) --- */}
+            <Route path="/admin-dashboard" element={<ProtectedRoute><AdminDashboard /></ProtectedRoute>} />
+            
+            {/* 🛡️ NEW: Admin Reports Page */}
+            <Route path="/admin-feedback" element={<ProtectedRoute><AdminFeedback /></ProtectedRoute>} />
+
+            {/* --- MANAGEMENT ROUTES (Shared) --- */}
             <Route path="/event-manager" element={<EventManager />} />
             <Route path="/announcement-manager" element={<AnnouncementManager />} />
             <Route path="/reports" element={<Reports />} />
 
-            {/* Public */}
-            <Route path="/home" element={<LandingPage />} />
           </Routes>
         </AnimatePresence>
       </AuthProvider>

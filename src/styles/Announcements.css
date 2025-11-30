@@ -76,6 +76,13 @@
   margin: 0 auto 1.2rem;
 }
 
+/* Announcement Stats */
+.announcement-stats {
+  margin-top: 10px;
+  color: #888;
+  font-size: 0.9rem;
+}
+
 /* 🧾 Announcement List */
 .announcement-list {
   display: flex;
@@ -115,9 +122,26 @@
   margin-bottom: 0.8rem;
 }
 
-.announcement-meta .society {
+/* Author Section */
+.author-section {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.author {
   font-weight: 600;
   color: #9b9bff;
+}
+
+.role-badge {
+  padding: 3px 8px;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  background: rgba(106, 106, 255, 0.2);
+  color: #6a6aff;
+  border: 1px solid rgba(106, 106, 255, 0.4);
 }
 
 .announcement-meta .type {
@@ -128,17 +152,22 @@
 }
 
 /* 🟢 Type Colors */
-.type.event {
-  background: rgba(0, 180, 100, 0.1);
-  color: #35d993;
+.type.admin {
+  background: rgba(255, 193, 7, 0.15);
+  color: #ffc107;
+  border: 1px solid rgba(255, 193, 7, 0.3);
 }
-.type.reminder {
-  background: rgba(255, 220, 0, 0.1);
-  color: #ffde33;
+
+.type.society {
+  background: rgba(76, 175, 80, 0.15);
+  color: #4CAF50;
+  border: 1px solid rgba(76, 175, 80, 0.3);
 }
+
 .type.info {
-  background: rgba(120, 180, 255, 0.1);
+  background: rgba(120, 180, 255, 0.15);
   color: #7aa8ff;
+  border: 1px solid rgba(120, 180, 255, 0.3);
 }
 
 /* 🧠 Title + Message */
@@ -153,6 +182,15 @@
   line-height: 1.5;
   margin-bottom: 0.8rem;
 }
+
+/* Announcement Footer */
+.announcement-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 1rem;
+}
+
 .date {
   font-size: 0.8rem;
   color: #999;
@@ -160,9 +198,6 @@
 
 /* 🔘 Mark as Read Button */
 .mark-btn {
-  position: absolute;
-  bottom: 1.2rem;
-  right: 1.5rem;
   background: #262640;
   color: #bfbfff;
   border: 1px solid #343458;
@@ -176,4 +211,79 @@
 .mark-btn:hover {
   background: #343458;
   color: #e0e0ff;
+}
+
+/* No Announcements State */
+.no-announcements {
+  text-align: center;
+  padding: 3rem 2rem;
+}
+
+.no-announcements h3 {
+  color: #8b8bff;
+  margin-bottom: 1rem;
+}
+
+.no-announcements p {
+  color: #888;
+  margin-bottom: 0.5rem;
+}
+
+/* Loading Message */
+.loading-message {
+  text-align: center;
+  padding: 3rem;
+  color: #888;
+  font-size: 1.1rem;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .announcements-content {
+    padding: 100px 1.5rem 1.5rem;
+  }
+  
+  .announcement-footer {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  
+  .announcement-meta {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  
+  .glass-card {
+    padding: 1.2rem 1.5rem 1.8rem;
+  }
+  
+  .announcement-card {
+    padding: 1.2rem 1.5rem 1.8rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .announcements-content {
+    padding: 100px 1rem 1rem;
+  }
+  
+  .announcements-header h2 {
+    font-size: 1.6rem;
+  }
+  
+  .glass-card {
+    padding: 1rem 1.2rem 1.5rem;
+  }
+  
+  .announcement-card {
+    padding: 1rem 1.2rem 1.5rem;
+  }
+  
+  .author-section {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+  }
 }
