@@ -2,7 +2,7 @@ import React from "react";
 import { motion } from "framer-motion";
 import { Bar, Doughnut } from "react-chartjs-2";
 import { Chart as ChartJS, CategoryScale, LinearScale, ArcElement, BarElement, Tooltip, Legend } from "chart.js";
-import Sidebar from "../components/HeadSidebar";
+import Sidebar from "../components/Sidebar";
 import Topbar from "../components/Topbar";
 import "../styles/Reports.css";
 import jsPDF from "jspdf";

@@ -50,20 +50,20 @@ export default function Sidebar() {
       ];
     }
 
-    // 2. SOCIETY HEAD
-    if (roleLower.includes("head") || roleLower.includes("president")) {
+    // 2. SOCIETY HEAD / PRESIDENT
+    // This now covers all "Head" roles
+    if (roleLower.includes("head") || roleLower.includes("president") || roleLower === "society_head") {
       return [
-        { name: "Head Dashboard", icon: <LayoutDashboard size={20} />, path: "/dashboard" },
+        // 👇 UPDATED: Points to the new Head Dashboard file
+        { name: "Dashboard", icon: <LayoutDashboard size={20} />, path: "/head-dashboard" },
+        
         { name: "Manage Teams", icon: <Briefcase size={20} />, path: "/team-management" },
         { name: "Team Analytics", icon: <BarChart3 size={20} />, path: "/team-analytics" },
         { name: "Event Proposal", icon: <FileText size={20} />, path: "/event-proposal" },
         { name: "Event Attendees", icon: <Users size={20} />, path: "/event-attendees" },
         { name: "Announcements", icon: <Bell size={20} />, path: "/announcement-manager" },
-        
-        // 👇 NEW LINK FOR HEADS
         { name: "Student Feedback", icon: <MessageSquare size={20} />, path: "/society-feedback" },
-        
-        { name: "Reports (Download)", icon: <BarChart3 size={20} />, path: "/reports" },
+        { name: "Reports", icon: <BarChart3 size={20} />, path: "/reports" },
         { name: "Settings", icon: <Settings size={20} />, path: "/settings" },
       ];
     }

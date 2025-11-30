@@ -1,78 +1,110 @@
-import React from "react";
+import React, { useState, useEffect } from "react";
 import { motion } from "framer-motion";
-import { Bar, Doughnut } from "react-chartjs-2";
-import {
-  Chart as ChartJS,
-  CategoryScale,
-  LinearScale,
-  BarElement,
-  ArcElement,
-  Title,
-  Tooltip,
-  Legend,
-} from "chart.js";
 import { useNavigate } from "react-router-dom";
+import { 
+  collection, 
+  query, 
+  where, 
+  getDocs 
+} from "firebase/firestore";
+import { db } from "../firebase";
 
-import Sidebar from "../components/HeadSidebar";
+// 👇 FIX: Import the main Sidebar, NOT HeadSidebar
+import Sidebar from "../components/Sidebar"; 
+
 import Topbar from "../components/Topbar";
+import { 
+  Plus, 
+  Trash2, 
+  CheckCircle, 
+  PenTool, 
+  Lightbulb, 
+  ListTodo,
+  Quote
+} from "lucide-react";
 import "../styles/HeadDashboard.css";
 
-// 🧠 Chart.js setup
-ChartJS.register(CategoryScale, LinearScale, BarElement, ArcElement, Title, Tooltip, Legend);
+
+
+
+// 📝 Static Quotes Database (Simulating "Internet Quotes")
+const LEADERSHIP_QUOTES = [
+  { text: "Leadership is the capacity to translate vision into reality.", author: "Warren Bennis" },
+  { text: "Innovation distinguishes between a leader and a follower.", author: "Steve Jobs" },
+  { text: "The art of communication is the language of leadership.", author: "James Humes" },
+  { text: "Do not follow where the path may lead. Go instead where there is no path and leave a trail.", author: "Ralph Waldo Emerson" },
+  { text: "Management is doing things right; leadership is doing the right things.", author: "Peter Drucker" },
+  { text: "Great leaders are not defined by the absence of weakness, but rather by the presence of clear strengths.", author: "John Zenger" },
+  { text: "A leader is one who knows the way, goes the way, and shows the way.", author: "John C. Maxwell" }
+];
 
 export default function HeadDashboard() {
   const navigate = useNavigate();
+  
+  // 🏷️ State Management
+  const [societyName, setSocietyName] = useState("Your Society");
+  const [dailyQuote, setDailyQuote] = useState(LEADERSHIP_QUOTES[0]);
+  const [todos, setTodos] = useState([]);
+  const [newTodo, setNewTodo] = useState("");
+  const [loading, setLoading] = useState(true);
 
-  // 📊 Mock data
-  const teamData = {
-    Finance: 8,
-    "Event Planning": 10,
-    Media: 6,
-    Technical: 5,
-    Marketing: 7,
-    Logistics: 4,
-    Sponsorship: 9,
-    "Public Relations": 5,
+  // 🔄 Load Data on Mount
+  useEffect(() => {
+    // 1. Random Quote
+    setDailyQuote(LEADERSHIP_QUOTES[Math.floor(Math.random() * LEADERSHIP_QUOTES.length)]);
+
+    // 2. Load Todos from LocalStorage
+    const savedTodos = localStorage.getItem("head_todos");
+    if (savedTodos) setTodos(JSON.parse(savedTodos));
+
+    // 3. Fetch Society Name from Firebase
+    const fetchSocietyDetails = async () => {
+      const email = localStorage.getItem("verifiedEmail");
+      if (!email) {
+          setLoading(false);
+          return;
+      }
+
+      try {
+        const q = query(collection(db, "users"), where("email", "==", email));
+        const querySnapshot = await getDocs(q);
+        
+        if (!querySnapshot.empty) {
+          const userData = querySnapshot.docs[0].data();
+          // Assuming user doc has 'societyName' or 'teamName'
+          setSocietyName(userData.societyName || userData.teamName || "Society Management");
+        }
+      } catch (error) {
+        console.error("Error fetching society details:", error);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchSocietyDetails();
+  }, []);
+
+  // 💾 Todo Handlers
+  const addTodo = () => {
+    if (!newTodo.trim()) return;
+    const updatedTodos = [...todos, { id: Date.now(), text: newTodo, completed: false }];
+    setTodos(updatedTodos);
+    localStorage.setItem("head_todos", JSON.stringify(updatedTodos));
+    setNewTodo("");
   };
 
-  const eventStats = [4, 6, 2, 5, 7, 3, 8];
-  const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul"];
-
-  const barChartData = {
-    labels: months,
-    datasets: [
-      {
-        label: "Events Held",
-        data: eventStats,
-        backgroundColor: "rgba(106, 106, 255, 0.4)",
-        borderColor: "#6a6aff",
-        borderWidth: 2,
-        borderRadius: 6,
-        hoverBackgroundColor: "rgba(106, 106, 255, 0.6)",
-      },
-    ],
+  const deleteTodo = (id) => {
+    const updatedTodos = todos.filter(t => t.id !== id);
+    setTodos(updatedTodos);
+    localStorage.setItem("head_todos", JSON.stringify(updatedTodos));
   };
 
-  const doughnutData = {
-    labels: Object.keys(teamData),
-    datasets: [
-      {
-        data: Object.values(teamData),
-        backgroundColor: [
-          "rgba(106,106,255,0.7)",
-          "rgba(138,122,255,0.7)",
-          "rgba(90,150,255,0.7)",
-          "rgba(130,170,255,0.6)",
-          "rgba(180,130,255,0.6)",
-          "rgba(100,100,255,0.6)",
-          "rgba(160,120,255,0.7)",
-          "rgba(190,160,255,0.7)",
-        ],
-        borderColor: "#0f0f20",
-        borderWidth: 2,
-        hoverOffset: 10,
-      },
-    ],
+  const toggleTodo = (id) => {
+    const updatedTodos = todos.map(t => 
+      t.id === id ? { ...t, completed: !t.completed } : t
+    );
+    setTodos(updatedTodos);
+    localStorage.setItem("head_todos", JSON.stringify(updatedTodos));
   };
 
   return (
@@ -81,88 +113,112 @@ export default function HeadDashboard() {
       <div className="head-dashboard-main">
         <Topbar />
 
-        {/* 🚪 Logout Button */}
-        <div className="logout-container">
-          <button onClick={() => navigate("/logout")} className="logout-btn">
-            🔒 Logout
-          </button>
-        </div>
-
         <motion.div
           className="head-dashboard-content"
-          initial={{ opacity: 0, y: 25 }}
+          initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, ease: "easeOut" }}
+          transition={{ duration: 0.6 }}
         >
-          <section className="header-section glassy">
-            <h2>Society Management Overview</h2>
-            <p>
-              Welcome, <strong>President</strong> 👑 — here’s your society’s live status,
-              upcoming events, and team performance.
-            </p>
-          </section>
+          {/* 🏛️ Header Section */}
+          <header className="dashboard-header-modern">
+            <div className="welcome-text">
+              <h1>{loading ? "Loading..." : societyName}</h1>
+              <p className="subtitle">Head Dashboard & Command Center</p>
+            </div>
+            <button className="logout-btn-modern" onClick={() => navigate("/logout")}>
+              Sign Out
+            </button>
+          </header>
 
-          <div className="kpi-cards">
-            {[
-              { title: "Total Teams", value: "8" },
-              { title: "Total Members", value: "54" },
-              { title: "Active Events", value: "3" },
-              { title: "Pending Requests", value: "2" },
-            ].map((card, i) => (
-              <motion.div
-                key={i}
-                className="kpi-card glassy"
-                whileHover={{ scale: 1.04 }}
-                transition={{ type: "spring", stiffness: 200 }}
-              >
-                <h3>{card.value}</h3>
-                <p>{card.title}</p>
-              </motion.div>
-            ))}
-          </div>
+          {/* 💡 Daily Inspiration Quote */}
+          <motion.div 
+            className="quote-card glassy-panel"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 0.2 }}
+          >
+            <div className="quote-icon"><Quote size={32} color="rgba(255,255,255,0.2)" /></div>
+            <div className="quote-content">
+              <h3>" {dailyQuote.text} "</h3>
+              <span>— {dailyQuote.author}</span>
+            </div>
+          </motion.div>
 
-          <div className="charts-grid">
-            <motion.div
-              className="chart-card glassy"
-              initial={{ opacity: 0, y: 15 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.2 }}
+          <div className="dashboard-grid-layout">
+            
+            {/* 🧠 "What's on your mind" -> Event Proposal */}
+            <motion.div 
+              className="action-card glassy-panel highlight-card"
+              whileHover={{ scale: 1.01 }}
+              transition={{ type: "spring", stiffness: 300 }}
+              onClick={() => navigate("/event-proposal")}
             >
-              <h3>📅 Events Held per Month</h3>
-              <Bar data={barChartData} />
+              <div className="card-top">
+                <Lightbulb size={28} className="icon-glow" />
+                <h2>What's on your mind?</h2>
+              </div>
+              <div className="fake-input-area">
+                <span>Start drafting a new event proposal...</span>
+                <PenTool size={18} />
+              </div>
+              <p className="card-hint">Click here to launch the Event Proposal Wizard</p>
             </motion.div>
 
-            <motion.div
-              className="chart-card glassy"
-              initial={{ opacity: 0, y: 15 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.3 }}
+            {/* ✅ Todo Bucket */}
+            <motion.div 
+              className="todo-card glassy-panel"
+              initial={{ x: 20, opacity: 0 }}
+              animate={{ x: 0, opacity: 1 }}
+              transition={{ delay: 0.4 }}
             >
-              <h3>👥 Members by Team</h3>
-              <Doughnut data={doughnutData} />
-            </motion.div>
-          </div>
+              <div className="todo-header">
+                <h3><ListTodo size={22} /> Todo Bucket</h3>
+                <span className="todo-count">{todos.filter(t => !t.completed).length} Pending</span>
+              </div>
+              
+              <div className="todo-input-group">
+                <input 
+                  type="text" 
+                  placeholder="Add a new task..." 
+                  value={newTodo}
+                  onChange={(e) => setNewTodo(e.target.value)}
+                  onKeyPress={(e) => e.key === 'Enter' && addTodo()}
+                />
+                <button onClick={addTodo}><Plus size={20} /></button>
+              </div>
 
-          <div className="bottom-section">
-            <motion.div className="announcement-card glassy" whileHover={{ scale: 1.02 }}>
-              <h3>📣 Recent Announcements</h3>
-              <ul>
-                <li>🎭 Drama Night postponed to 12th Nov</li>
-                <li>💡 New members recruitment drive next week</li>
-              </ul>
+              <div className="todo-list">
+                {todos.length === 0 ? (
+                  <div className="empty-state">No tasks yet. Stay productive! 🚀</div>
+                ) : (
+                  todos.map(todo => (
+                    <div key={todo.id} className={`todo-item ${todo.completed ? 'completed' : ''}`}>
+                      <div className="todo-left" onClick={() => toggleTodo(todo.id)}>
+                        <CheckCircle size={18} className={todo.completed ? 'check-active' : 'check-inactive'} />
+                        <span>{todo.text}</span>
+                      </div>
+                      <button className="delete-btn" onClick={() => deleteTodo(todo.id)}>
+                        <Trash2 size={16} />
+                      </button>
+                    </div>
+                  ))
+                )}
+              </div>
             </motion.div>
 
-            <motion.div className="upcoming-card glassy" whileHover={{ scale: 1.02 }}>
-              <h3>🎯 Upcoming Event</h3>
-              <p>
-                <strong>IEEE Tech Symposium</strong> — 3rd Nov <br />
-                📍 FAST NUCES Auditorium
-              </p>
-              <button className="manage-btn">Manage Event</button>
-            </motion.div>
           </div>
         </motion.div>
       </div>
     </div>
   );
 }
+
+<motion.div 
+  className="glassy-panel"
+  whileHover={{ scale: 1.02 }}
+  style={{ cursor: 'pointer', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', textAlign: 'center' }}
+  onClick={() => navigate("/teamanalytics")} 
+>
+   <h3 style={{margin:0}}>📊 View Analytics</h3>
+   <p style={{color:'#aaa', fontSize:'0.9rem'}}>Check team performance & stats</p>
+</motion.div>

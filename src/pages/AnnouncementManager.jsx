@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { motion } from "framer-motion";
-import Sidebar from "../components/HeadSidebar";
+import Sidebar from "../components/Sidebar";
 import Topbar from "../components/Topbar";
 import "../styles/AnnouncementManager.css";
 import { getAuth } from "firebase/auth";

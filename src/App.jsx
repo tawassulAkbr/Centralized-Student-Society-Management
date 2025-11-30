@@ -24,11 +24,13 @@ import CommunitiesPage from "./pages/CommunitiesPage.jsx";
 import TeamAnalytics from "./pages/TeamAnalytics.jsx";
 import AdminDashboard from "./pages/AdminDashboard.jsx"; 
 import DynamicDashboard from "./pages/DynamicDashboard.jsx";
+// 👇 IMPORT HEAD DASHBOARD HERE
+import HeadDashboard from "./pages/HeadDashboard.jsx"; 
 import EventManager from "./pages/EventManager.jsx";
 import AnnouncementManager from "./pages/AnnouncementManager.jsx";
-import Reports from "./pages/Reports.jsx"; // 📊 Existing Analytics Page
-import AdminFeedback from "./pages/AdminFeedback.jsx"; // 🛡️ NEW: Admin Reports Page
-import SocietyFeedback from "./pages/SocietyFeedback.jsx"; // 💬 NEW: Head Feedback Page
+import Reports from "./pages/Reports.jsx"; 
+import AdminFeedback from "./pages/AdminFeedback.jsx"; 
+import SocietyFeedback from "./pages/SocietyFeedback.jsx"; 
 import EventProposal from "./pages/EventProposal.jsx"; 
 import EventAttendees from "./pages/EventAttendees.jsx";
 import TeamChat from "./pages/TeamChat.jsx";
@@ -74,14 +76,15 @@ function App() {
 
             {/* --- SOCIETY HEAD / PRESIDENT AREA (Protected) --- */}
             <Route path="/dashboard" element={<ProtectedRoute><DynamicDashboard /></ProtectedRoute>} />
+            
+            {/* 👇 ADD THIS ROUTE TO FIX THE ERROR */}
+            <Route path="/head-dashboard" element={<ProtectedRoute><HeadDashboard /></ProtectedRoute>} />
+
             <Route path="/team-analytics" element={<ProtectedRoute><TeamAnalytics /></ProtectedRoute>} />
             <Route path="/event-attendees" element={<ProtectedRoute><EventAttendees /></ProtectedRoute>} />
             <Route path="/team-chat" element={<ProtectedRoute><TeamChat /></ProtectedRoute>} />
             
-            {/* 💬 NEW: Head Feedback Page */}
             <Route path="/society-feedback" element={<ProtectedRoute><SocietyFeedback /></ProtectedRoute>} />
-            
-            {/* ROUTE FOR EVENT PROPOSAL SUBMISSION */}
             <Route path="/event-proposal" element={<ProtectedRoute><EventProposal /></ProtectedRoute>} />
             
             <Route path="/team-management" element={<ProtectedRoute><TeamManagement /></ProtectedRoute>} />
@@ -90,8 +93,6 @@ function App() {
             
             {/* --- ADMIN AREA (Protected) --- */}
             <Route path="/admin-dashboard" element={<ProtectedRoute><AdminDashboard /></ProtectedRoute>} />
-            
-            {/* 🛡️ NEW: Admin Reports Page */}
             <Route path="/admin-feedback" element={<ProtectedRoute><AdminFeedback /></ProtectedRoute>} />
 
             {/* --- MANAGEMENT ROUTES (Shared) --- */}

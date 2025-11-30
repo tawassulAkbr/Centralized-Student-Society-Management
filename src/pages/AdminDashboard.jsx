@@ -41,7 +41,7 @@ export default function AdminDashboard() {
   const [selectedSociety, setSelectedSociety] = useState(null);
   const [warningMessage, setWarningMessage] = useState("");
 
-  // 🆕 Society Request Review Modal (Pending Societies)
+  // Society Request Review Modal (Pending Societies)
   const [showSocietyRequestModal, setShowSocietyRequestModal] = useState(false);
   const [selectedSocietyRequest, setSelectedSocietyRequest] = useState(null);
 
@@ -118,14 +118,12 @@ export default function AdminDashboard() {
 
   // --- SOCIETY ACTIONS ---
   
-  // 1. Open Warning Modal (Active)
   const openWarningModal = (society) => {
     setSelectedSociety(society);
     setWarningMessage("");
     setShowWarningModal(true);
   };
 
-  // 2. Open Request Review Modal (Pending)
   const openSocietyRequestModal = (society) => {
     setSelectedSocietyRequest(society);
     setShowSocietyRequestModal(true);
@@ -182,12 +180,11 @@ export default function AdminDashboard() {
     } catch (error) { console.error(error); }
   };
 
-  // 民 APPROVE LOGIC (Called from Modal)
+  // APPROVE LOGIC
   const approveSociety = async (society) => {
     try { 
         await updateDoc(doc(db, "societies", society.id), { status: "approved" }); 
         
-        // Professional Approval Email
         await addDoc(collection(db, "notifications"), {
             recipientId: society.presidentId || society.createdBy,
             type: "success", 
@@ -197,17 +194,16 @@ export default function AdminDashboard() {
             isRead: false
         });
 
-        setShowSocietyRequestModal(false); // Close modal
+        setShowSocietyRequestModal(false); 
         fetchDashboardData(); 
     } 
     catch (e) { console.error(e); }
   }
 
-  // 唹 REJECT LOGIC (Called from Modal)
+  // REJECT LOGIC
   const rejectSociety = async (society) => {
     if(window.confirm("Are you sure you want to reject this request?")) {
         try { 
-            // Professional Rejection Notification
             await addDoc(collection(db, "notifications"), {
                 recipientId: society.presidentId || society.createdBy,
                 type: "error",
@@ -218,7 +214,7 @@ export default function AdminDashboard() {
             });
 
             await deleteDoc(doc(db, "societies", society.id)); 
-            setShowSocietyRequestModal(false); // Close modal
+            setShowSocietyRequestModal(false); 
             fetchDashboardData(); 
         } 
         catch (e) { console.error(e); }
@@ -319,7 +315,9 @@ export default function AdminDashboard() {
       <Sidebar />
       <div className="analytics-main">
         <Topbar />
-        <div className="analytics-content fade-in">
+        
+        {/* Main Content pushed down to avoid overlap */}
+        <div className="analytics-content fade-in" style={{ marginTop: '80px' }}>
           
           <div className="analytics-header glassy">
             <h2>Admin Control Panel</h2>
@@ -379,14 +377,12 @@ export default function AdminDashboard() {
                   <h3>Active Societies</h3>
                   <div className="societies-table">
                     <table>
-                        {/* 👇 UPDATED: Added Email Column Header */}
                         <thead><tr><th>Name</th><th>President</th><th>Email</th><th>Actions</th></tr></thead>
                         <tbody>
                             {approvedSocieties.map(s => (
                                 <tr key={s.id}>
                                     <td>{s.name}</td>
                                     <td>{s.presidentName}</td>
-                                    {/* 👇 UPDATED: Added Email Data */}
                                     <td style={{fontSize:'0.9rem', color:'#aaa'}}>{s.presidentEmail}</td>
                                     <td><button className="approve-btn" style={{background:'#f59e0b', color:'black'}} onClick={() => openWarningModal(s)}>⚠ Warn</button> <button className="reject-btn" onClick={() => deleteSociety(s.id)}>Delete</button></td>
                                 </tr>
@@ -403,7 +399,6 @@ export default function AdminDashboard() {
                                 <tr key={s.id}>
                                     <td>{s.name}</td>
                                     <td>
-                                        {/* 👇 UPDATED: Single Button to Open Review Modal */}
                                         <button className="approve-btn" onClick={() => openSocietyRequestModal(s)}>Review Application</button>
                                     </td>
                                 </tr>
@@ -442,11 +437,40 @@ export default function AdminDashboard() {
               </div>
           )}
 
-           {/* USERS TAB */}
+           {/* USERS TAB - UPDATED WITH TABLE STYLE */}
            {activeTab === 'users' && (
               <div className="glassy" style={{marginTop:'20px', padding:'20px'}}>
                   <h3>Users Directory</h3>
-                  {allUsers.map(u => <div key={u.id} style={{padding:'5px', borderBottom:'1px solid #333'}}>{u.email} ({u.role})</div>)}
+                  <div className="societies-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Email</th>
+                                <th>Role</th>
+                                <th>User ID</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {allUsers.map(u => (
+                                <tr key={u.id}>
+                                    <td>{u.email}</td>
+                                    <td>
+                                        <span style={{
+                                            padding: '4px 8px', 
+                                            borderRadius: '4px', 
+                                            background: u.role === 'admin' ? '#f59e0b' : 'rgba(255,255,255,0.1)',
+                                            color: u.role === 'admin' ? 'black' : 'white',
+                                            fontSize: '0.85rem'
+                                        }}>
+                                            {u.role || 'User'}
+                                        </span>
+                                    </td>
+                                    <td style={{color:'#666', fontSize:'0.8rem'}}>{u.id}</td>
+                                </tr>
+                            ))}
+                        </tbody>
+                    </table>
+                  </div>
               </div>
           )}
 
@@ -467,7 +491,7 @@ export default function AdminDashboard() {
         </div>
       )}
 
-      {/* 🆕 SOCIETY REQUEST REVIEW MODAL (SHOWS FULL DESCRIPTION) */}
+      {/* SOCIETY REQUEST REVIEW MODAL */}
       {showSocietyRequestModal && selectedSocietyRequest && (
         <div style={modalStyle}>
             <div style={{...modalContentStyle, width:'600px'}}>
@@ -480,7 +504,6 @@ export default function AdminDashboard() {
                         <div style={{gridColumn:'span 2'}}><strong>Email:</strong> {selectedSocietyRequest.presidentEmail}</div>
                     </div>
                     
-                    {/* 👇 SHOWS WHOLE DESCRIPTION */}
                     <label style={{color:'#aaa', fontSize:'0.85rem'}}><strong>Society Description:</strong></label>
                     <div style={{background:'rgba(255,255,255,0.05)', padding:'12px', borderRadius:'6px', marginTop:'5px', lineHeight:'1.5', minHeight:'80px', maxHeight:'300px', overflowY:'auto'}}>
                         {selectedSocietyRequest.description || "No description provided."}
@@ -498,7 +521,7 @@ export default function AdminDashboard() {
         </div>
       )}
 
-      {/* EVENT REVIEW MODAL (EVENTS) */}
+      {/* EVENT REVIEW MODAL */}
       {showEventModal && selectedEvent && (
         <div style={modalStyle}>
             <div style={{...modalContentStyle, width:'600px'}}>

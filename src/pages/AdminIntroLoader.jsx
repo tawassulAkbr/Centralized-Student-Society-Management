@@ -86,7 +86,7 @@ export default function AdminIntroLoader() {
           localStorage.setItem("verifiedEmail", localData.email);
           
           setTimeout(() => {
-              navigate("/dashboard"); // or /team-analytics
+              navigate("/head-dashboard"); // or /team-analytics
               localStorage.removeItem("adminUser");
           }, 1500);
       }
