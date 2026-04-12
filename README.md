@@ -1,16 +1,62 @@
-# React + Vite
+# SocioSphere — United Society Hub 
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A full-stack web platform that connects students across different 
+universities by bringing all university societies, events, and 
+communities into one unified digital space.
 
-Currently, two official plugins are available:
+## About
+SocioSphere is a university society management and social networking 
+platform designed to bridge the gap between students of different 
+universities. Students can discover societies, join communities, explore 
+events, and collaborate across campuses — all in one place.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Tech Used
+- **Frontend:** React.js, Vite, HTML, CSS, JavaScript
+- **Backend:** Node.js
+- **Database:** (add yours here — MongoDB / Firebase / MySQL)
+- **Tools:** Git, GitHub, Trello, Agile/Scrum
 
-## React Compiler
+## Key Features
+- University society discovery and listings
+- Student registration and profile management
+- Event announcements and updates
+- Cross-university community networking
+- Society management dashboard
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Our Team & Roles
+| Name  | Role  |
+|------  |------  |
+| Zubair Ilyas  | Frontend Developer  |
+| Tawassul Akbar  | Backend Developer  |
+| SalihaNoor  | Documentation, Requirements Engineering, QA & Testing  |
 
-## Expanding the ESLint configuration
+## My Contribution
+- Led all project documentation including the SRS document
+- Collected and managed functional & non-functional requirements
+- Maintained Trello sprint boards and tracked team progress
+- Performed end-to-end functional testing and reported bugs
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Software Requirements Specification
+This project was developed following a complete SRS document covering:
+- Functional & Non-Functional Requirements
+- Use Case Diagrams
+- System Architecture
+- User Stories
+- Test Cases
+
+## Agile Process
+- Methodology: Agile / Scrum
+- Sprint tracking via Trello
+- Regular stand-ups and sprint reviews
+- Continuous testing after each sprint
+
+## How to Run
+1. Clone the repository
+2. Install dependencies
+3. Run the development server
+
+## Project Info
+- **University:** FAST NUCES, Islamabad
+- **Semester:** 3rd Semester
+- **Course:** Introduction to Software Engineering
+- **Team Size:** 3 members
