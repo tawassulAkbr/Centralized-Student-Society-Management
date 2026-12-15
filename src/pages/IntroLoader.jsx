@@ -16,7 +16,7 @@ export default function IntroLoader() {
   // 🕒 After 7 seconds, redirect to signup
   useEffect(() => {
     const timer = setTimeout(() => {
-      navigate("/signup");
+      navigate("/home", { replace: true });
     }, 7000);
     return () => clearTimeout(timer);
   }, [navigate]);
