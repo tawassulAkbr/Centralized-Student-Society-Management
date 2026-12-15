@@ -32,3 +32,11 @@ dist-ssr
 /blob-report/
 /playwright/.cache/
 /playwright/.auth/
+
+# Server credentials, runtime data and test output
+.env.*
+!.env.example
+data/
+*.sqlite*
+__pycache__/
+*.pyc
